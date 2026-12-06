@@ -1,25 +1,22 @@
 # Source form coverage and digital data dictionary
 
-Source: CCF_000653.pdf, 19 pages. Page 1 is the process flow. The following 18 form types cover pages 2–19. Planning and material issue are explicit digital extensions.
+Source: CCF_000653.pdf, 19 pages. Page 1 is the process flow; 18 source forms cover pages 2–19. Production planning, material issue and device verification are digital extensions.
 
 ## Material Receiving Report
 
 - Source: page 2
 - Reference: REC/QC-004
-- Department: receiving
-- Record entry: receiving, qc
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 2 years (source)
-- Batch link: not required
 
 Record deliveries and lot-level inspection before material release.
 
-Posting: Approval adds each material lot to released inventory.
-
 ### Delivery details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Raw material type | select | Yes | Meat; Non-Meat; Packaging; Chemical; Others |
 | Material name | text | Yes |  |
 | Specification number | text | No |  |
@@ -35,8 +32,8 @@ Posting: Approval adds each material lot to released inventory.
 
 ### Material lots (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Lot number | text | Yes |  |
 | Manufacturing date | date | Yes |  |
 | Expiry date | date | Yes |  |
@@ -49,8 +46,8 @@ Posting: Approval adds each material lot to released inventory.
 
 ### Inspection results (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Criterion | text | Yes |  |
 | Standard / specification | text | No |  |
 | Sample 1 | text | No |  |
@@ -70,8 +67,8 @@ Posting: Approval adds each material lot to released inventory.
 
 ### Disposition
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Quantity check | select | Yes | On PO required; Less than actual; Other |
 | Actual quantity | number | No |  |
 | Quality result | select | Yes | Pass; Not pass; Not tested; N/A |
@@ -86,8 +83,8 @@ Posting: Approval adds each material lot to released inventory.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -98,24 +95,23 @@ Posting: Approval adds each material lot to released inventory.
 
 - Source: page 3
 - Reference: REC/QC-037
-- Department: production
-- Record entry: production, qc
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 6 months (source)
-- Batch link: required
 
 Record washing, solution preparation and cleaning checks.
 
 ### Cleaning session
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Date | date | Yes |  |
 
 ### Vegetable cleaning entries (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Receiving date | date | Yes |  |
 | Vegetable type | text | Yes |  |
 | Source lot | text | No |  |
@@ -138,8 +134,8 @@ Record washing, solution preparation and cleaning checks.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -150,26 +146,25 @@ Record washing, solution preparation and cleaning checks.
 
 - Source: page 4
 - Reference: REC/PX-008
-- Department: production
-- Record entry: production
-- Review: production, qc
+- Department: rd
+- Record entry: rd
+- Review: qc
 - Retention note: 6 months (source)
-- Batch link: required
 
 Capture material weight, sieve checks and foreign-material findings.
 
 ### Preparation details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Date | date | Yes |  |
 | Scale code | text | No |  |
 | Location | select | Yes | Premix preparation; Flour preparation; Test room; Other |
 
 ### Sieving entries (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Product code | text | No |  |
 | Product / raw material | text | Yes |  |
 | PDD | date | No |  |
@@ -185,8 +180,8 @@ Capture material weight, sieve checks and foreign-material findings.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -197,25 +192,24 @@ Capture material weight, sieve checks and foreign-material findings.
 
 - Source: page 5
 - Reference: REC/PX-009
-- Department: production
-- Record entry: production
-- Review: production, qc
+- Department: rd
+- Record entry: rd
+- Review: qc
 - Retention note: 6 months (source)
-- Batch link: required
 
 Verify premix pack weights, labels and seals.
 
 ### Check details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Date | date | Yes |  |
 | Balance code | text | No |  |
 
 ### Premix observations (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Production code / name | text | Yes |  |
 | Premix number | text | Yes |  |
 | Standard weight (g) | number | Yes |  |
@@ -231,8 +225,8 @@ Verify premix pack weights, labels and seals.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -243,18 +237,17 @@ Verify premix pack weights, labels and seals.
 
 - Source: page 6
 - Reference: REC/PX-002
-- Department: production
-- Record entry: production
-- Review: production
+- Department: rd
+- Record entry: rd
+- Review: qc
 - Retention note: 6 months (source)
-- Batch link: required
 
 Versioned recipe ingredients and preparation checks for each premix batch.
 
 ### Preparation details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Product name | text | Yes |  |
 | Product code | text | No |  |
 | Recipe batch size (kg) | number | Yes |  |
@@ -265,8 +258,8 @@ Versioned recipe ingredients and preparation checks for each premix batch.
 
 ### Ingredients and target quantities (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Premix code | text | Yes |  |
 | Ingredient name | text | Yes |  |
 | Target weight (g) | number | Yes |  |
@@ -276,8 +269,8 @@ Versioned recipe ingredients and preparation checks for each premix batch.
 
 ### Batch preparation checks (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Premix code | text | Yes |  |
 | Ingredient name | text | Yes |  |
 | Prepared batch number | text | Yes |  |
@@ -287,8 +280,8 @@ Versioned recipe ingredients and preparation checks for each premix batch.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -299,18 +292,17 @@ Versioned recipe ingredients and preparation checks for each premix batch.
 
 - Source: page 7
 - Reference: REC/LAB-005
-- Department: laboratory
-- Record entry: laboratory
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 1 year (source)
-- Batch link: not required
 
 Microbial and chemical results for water, staff or equipment samples.
 
 ### Sample information
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Sample from | select | Yes | Machine / Equipment SWAB; Staff SWAB; Water; Other |
 | Other source | text | No |  |
 | Sample receiving date | date | Yes |  |
@@ -321,8 +313,8 @@ Microbial and chemical results for water, staff or equipment samples.
 
 ### Microbial test results (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Sample number | text | Yes |  |
 | Source / product name | text | Yes |  |
 | Unit (CFU per cm2 or ml) | text | No |  |
@@ -337,8 +329,8 @@ Microbial and chemical results for water, staff or equipment samples.
 
 ### Chemical test results (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Sample number | text | No |  |
 | Source name | text | No |  |
 | Hardness standard (ppm) | text | No |  |
@@ -355,14 +347,14 @@ Microbial and chemical results for water, staff or equipment samples.
 
 ### Corrective action
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Recommended corrective action | textarea | No |  |
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -373,25 +365,24 @@ Microbial and chemical results for water, staff or equipment samples.
 
 - Source: page 8
 - Reference: REC/QC-035
-- Department: production
-- Record entry: production, qc
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 1 year (source)
-- Batch link: required
 
 Track input meat, grinding settings and measured temperatures.
 
 ### Production details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Production date | date | Yes |  |
 | Shift | select | Yes | Day; Night |
 
 ### Grinding entries (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Start time | time | No |  |
 | Debone meat date | date | No |  |
 | Use for | text | No |  |
@@ -405,8 +396,8 @@ Track input meat, grinding settings and measured temperatures.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -418,25 +409,22 @@ Track input meat, grinding settings and measured temperatures.
 - Source: page 9
 - Reference: REC/QC-014
 - Department: qc
-- Record entry: qc, production
+- Record entry: qc
 - Review: qc
 - Retention note: 3 months (source)
-- Batch link: required
 
 Track authorized rework quantities and the destination batch.
 
-Posting: Links source and destination batches; rejects overuse of approved rework.
-
 ### Record details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Date | date | Yes |  |
 
 ### Rework consumption (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Time | time | No |  |
 | Approved NC record ID | text | Yes |  |
 | Source batch | text | Yes |  |
@@ -453,8 +441,8 @@ Posting: Links source and destination batches; rejects overuse of approved rewor
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -465,18 +453,17 @@ Posting: Links source and destination batches; rejects overuse of approved rewor
 
 - Source: page 10
 - Reference: REC/QC-051
-- Department: production
-- Record entry: production, qc
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 1 year (source)
-- Batch link: required
 
 Capture formulation inputs, silent-cutter settings and linking checks.
 
 ### Production details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Product name | text | Yes |  |
 | Thermometer ID | text | No |  |
 | Balance ID | text | No |  |
@@ -485,8 +472,8 @@ Capture formulation inputs, silent-cutter settings and linking checks.
 
 ### Silent cutter / ingredient inputs (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Batch number | text | Yes |  |
 | Start time | time | No |  |
 | Finish time | time | No |  |
@@ -500,8 +487,8 @@ Capture formulation inputs, silent-cutter settings and linking checks.
 
 ### Auto-linking and dimensional checks (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Batch number | text | Yes |  |
 | Start time | time | No |  |
 | Finish time | time | No |  |
@@ -515,8 +502,8 @@ Capture formulation inputs, silent-cutter settings and linking checks.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -528,19 +515,16 @@ Capture formulation inputs, silent-cutter settings and linking checks.
 - Source: page 11
 - Reference: REC/QC-021
 - Department: qc
-- Record entry: qc, production, warehouse
+- Record entry: qc
 - Review: qc
 - Retention note: 1 year (source)
-- Batch link: required
 
 Hold affected batches and record an authorized disposition.
 
-Posting: Submitting places the batch on hold. QC disposition controls release, rework or rejection.
-
 ### Nonconformance details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Product name | text | Yes |  |
 | Product code | text | No |  |
 | Report date | date | Yes |  |
@@ -555,8 +539,8 @@ Posting: Submitting places the batch on hold. QC disposition controls release, r
 
 ### Corrective action (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | NC characteristic | textarea | No |  |
 | Affected quantity (kg) | number | Yes |  |
 | Disposition | select | Yes | Hold; Release after correction; Approved rework; Scrap / reject |
@@ -568,8 +552,8 @@ Posting: Submitting places the batch on hold. QC disposition controls release, r
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -580,18 +564,17 @@ Posting: Submitting places the batch on hold. QC disposition controls release, r
 
 - Source: page 12
 - Reference: REC/LAB-012
-- Department: laboratory
-- Record entry: laboratory
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 1 year (source)
-- Batch link: required
 
 Record finished-product microbiological and pH results.
 
 ### Sample details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Customer | text | No |  |
 | Sample description | text | Yes |  |
 | Sample type | text | Yes |  |
@@ -603,8 +586,8 @@ Record finished-product microbiological and pH results.
 
 ### Analysis results (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Test parameter | text | Yes |  |
 | Method | text | No |  |
 | Approved standard | text | No |  |
@@ -615,14 +598,14 @@ Record finished-product microbiological and pH results.
 
 ### Corrective action
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Recommended corrective action | textarea | No |  |
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -633,18 +616,17 @@ Record finished-product microbiological and pH results.
 
 - Source: page 13
 - Reference: REC/QC-015
-- Department: production
-- Record entry: production, qc
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 6 months (source)
-- Batch link: required
 
 CCP 1B cycle readings, corrective actions and QC verification.
 
 ### Cooking cycle
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Product name | text | Yes |  |
 | Box number | text | Yes |  |
 | Cycle ID | text | Yes |  |
@@ -662,8 +644,8 @@ CCP 1B cycle readings, corrective actions and QC verification.
 
 ### Actual monitoring and corrective actions (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Step time | text | No |  |
 | Setting temperature (C) | number | No |  |
 | Setting RH (%) | number | No |  |
@@ -681,16 +663,16 @@ CCP 1B cycle readings, corrective actions and QC verification.
 
 ### Cycle verification
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Cycle result | select | Yes | Pass; Not pass; Not tested; N/A |
 | Reheat / corrective action | textarea | No |  |
 | QC supervisor | text | No |  |
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -701,18 +683,17 @@ CCP 1B cycle readings, corrective actions and QC verification.
 
 - Source: page 14
 - Reference: REC/QC-062
-- Department: production
-- Record entry: production, qc
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 1 year (source)
-- Batch link: required
 
 Track product through drying, cooling, packing and blast freezing.
 
 ### Packing session
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Packaging type | select | Yes | Pack brand; Clear pack; Secondary pack |
 | Balance ID | text | No |  |
 | Thermometer ID | text | No |  |
@@ -721,8 +702,8 @@ Track product through drying, cooling, packing and blast freezing.
 
 ### Process and packing records (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Product name | text | Yes |  |
 | Batch / lot | text | Yes |  |
 | Drying start | time | No |  |
@@ -748,8 +729,8 @@ Track product through drying, cooling, packing and blast freezing.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -764,14 +745,13 @@ Track product through drying, cooling, packing and blast freezing.
 - Record entry: qc
 - Review: qc
 - Retention note: 2 years (source)
-- Batch link: required
 
 CCP 2P detector checks, holds and corrective-action rechecks.
 
 ### Detector session
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Shift | select | Yes | Day; Night |
 | Metal detector number | text | Yes |  |
 | Production date | date | Yes |  |
@@ -779,8 +759,8 @@ CCP 2P detector checks, holds and corrective-action rechecks.
 
 ### Detector checks (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Time | time | No |  |
 | Product name | text | Yes |  |
 | Program number | text | No |  |
@@ -801,8 +781,8 @@ CCP 2P detector checks, holds and corrective-action rechecks.
 
 ### Disposition
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Overall result | select | Yes | Pass; Not pass; Not tested; N/A |
 | Corrective action | textarea | No |  |
 | CA1 by | text | No |  |
@@ -810,8 +790,8 @@ CCP 2P detector checks, holds and corrective-action rechecks.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -822,26 +802,25 @@ CCP 2P detector checks, holds and corrective-action rechecks.
 
 - Source: page 16
 - Reference: REC/QC-031
-- Department: warehouse
-- Record entry: warehouse, qc
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 6 months (source)
-- Batch link: not required
 
 Log room and product temperatures with corrective-action follow-up.
 
 ### Cabinet details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Cabinet number | text | Yes |  |
 | Location | text | Yes |  |
 | Approved temperature specification | text | No |  |
 
 ### Temperature observations (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Date | date | Yes |  |
 | Time | time | No |  |
 | Room temperature (C) | number | Yes |  |
@@ -853,8 +832,8 @@ Log room and product temperatures with corrective-action follow-up.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -866,24 +845,23 @@ Log room and product temperatures with corrective-action follow-up.
 - Source: page 17
 - Reference: REC/PD-010
 - Department: production
-- Record entry: production, planning
+- Record entry: production
 - Review: qc
 - Retention note: 1 year (source)
-- Batch link: required
 
 Reconcile packaging counts and authorize a warehouse transfer.
 
 ### Transfer details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Product category | text | No |  |
 | Production date | date | Yes |  |
 
 ### Product and sticker reconciliation (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Product code | text | No |  |
 | Product name | text | Yes |  |
 | Pack size | text | Yes |  |
@@ -900,32 +878,29 @@ Reconcile packaging counts and authorize a warehouse transfer.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
-## Finished Goods Warehouse Receipt
+## Packing & Warehouse Receiving Report
 
 - Source: page 18
 - Reference: REC/WH-006
 - Department: warehouse
 - Record entry: warehouse
-- Review: warehouse
+- Review: qc
 - Retention note: 2 years (source)
-- Batch link: required
 
 Receive a released production batch into finished-goods inventory.
 
-Posting: Approval creates FG stock only after required batch checks are approved.
-
 ### Receipt details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Date | date | Yes |  |
 | Station | text | Yes |  |
 | Storage location | text | Yes |  |
@@ -933,8 +908,8 @@ Posting: Approval creates FG stock only after required batch checks are approved
 
 ### Finished goods lots (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Product code | text | No |  |
 | Product name | text | Yes |  |
 | Size (g) | number | Yes |  |
@@ -950,8 +925,8 @@ Posting: Approval creates FG stock only after required batch checks are approved
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
@@ -962,20 +937,17 @@ Posting: Approval creates FG stock only after required batch checks are approved
 
 - Source: page 19
 - Reference: REC/QC-003
-- Department: dispatch
-- Record entry: dispatch
+- Department: qc
+- Record entry: qc
 - Review: qc
 - Retention note: 2 years (source)
-- Batch link: not required
 
 Allocate released finished-goods lots to customer deliveries.
 
-Posting: Approval deducts shipped stock and links each lot to its customer.
-
 ### Delivery details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Van number | text | Yes |  |
 | Date | date | Yes |  |
 | Route | text | Yes |  |
@@ -992,8 +964,8 @@ Posting: Approval deducts shipped stock and links each lot to its customer.
 
 ### Customer allocations (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Customer name | text | Yes |  |
 | Inventory lot ID | text | Yes |  |
 | Product name | text | Yes |  |
@@ -1008,32 +980,29 @@ Posting: Approval deducts shipped stock and links each lot to its customer.
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
-## Production Order
+## Production Planning
 
-- Source: digital extension
+- Source: Added digital form
 - Reference: DIG/PLAN-001
-- Department: planning
-- Record entry: planning
-- Review: planning
+- Department: production
+- Record entry: production
+- Review: qc
 - Retention note: Configure with the factory
-- Batch link: not required
 
 Digital extension: schedule an order and create its unique production batch.
 
-Posting: Approval creates a planned production batch.
-
 ### Production order
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Batch ID | text | Yes |  |
 | Product name | text | Yes |  |
 | Product code | text | No |  |
@@ -1047,67 +1016,111 @@ Posting: Approval creates a planned production batch.
 
 ### Material requirements (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Material | text | Yes |  |
 | Required quantity | number | Yes |  |
 | Unit | select | Yes | kg; g; pack; pcs; L |
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
-## Material Issue to Production
+## Material Issue by Production
 
-- Source: digital extension
+- Source: Added digital form
 - Reference: DIG/WH-001
-- Department: warehouse
-- Record entry: warehouse
-- Review: warehouse
+- Department: production
+- Record entry: production
+- Review: qc
 - Retention note: Configure with the factory
-- Batch link: required
 
 Digital extension: deduct released raw materials and link them to production.
 
-Posting: Approval deducts stock and records batch input genealogy.
-
 ### Issue details
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Issue date | date | Yes |  |
 | Issued by | text | No |  |
 | Received by production | text | No |  |
 
 ### Lot allocations (repeatable rows)
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Inventory lot ID | text | Yes |  |
 | Issue quantity | number | Yes |  |
 | Unit | select | Yes | kg; g; pack; pcs; L |
 
 ### Review and remarks
 
-| Field | Type | Required at submission | Options |
-| --- | --- | --- | --- |
+| Field | Type | Required | Options |
+|---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
 | Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
-## Process flow mapping
+## Measuring Device Verification
 
-01. **Receive & inspect**: Material, vegetables, flour, premix, casing, packaging and water sources.
-02. **Store & prepare**: Cold storage, vegetable cleaning, sieving and premix preparation.
-03. **Plan & process**: Issue released lots, grind meat, mix ingredients and link sausage.
-04. **Cook & verify**: Showering, steam-box cooking, laboratory tests and deviation control.
-05. **Pack & release**: Drying, cooling, peeling/cutting, sealing, metal detection and freezing.
-06. **Store & dispatch**: Warehouse receipt, storage monitoring and customer delivery.
+- Source: Added digital form
+- Reference: DIG/LAB-001
+- Department: laboratory
+- Record entry: laboratory
+- Review: qc
+- Retention note: To be confirmed by factory
+
+Verify measuring devices against a reference and record tolerance, results and corrective action.
+
+### Device and reference details
+
+| Field | Type | Required | Options |
+|---|---|---|---|
+| Verification date | date | Yes |  |
+| Device ID | text | Yes |  |
+| Device name | text | Yes |  |
+| Device type | select | Yes | Balance / scale; Thermometer; pH meter; Pressure gauge; Other |
+| Location | text | Yes |  |
+| Reference device ID | text | Yes |  |
+| Reference certificate number | text | No |  |
+| Reference valid until | date | Yes |  |
+| Approved procedure reference | text | Yes |  |
+| Verified by | text | Yes |  |
+| Next verification due | date | Yes |  |
+
+### Verification readings (repeatable rows)
+
+| Field | Type | Required | Options |
+|---|---|---|---|
+| Test point | text | Yes |  |
+| Reference reading | number | Yes |  |
+| Device reading | number | Yes |  |
+| Unit | text | Yes |  |
+| Permitted absolute error | number | Yes |  |
+| Result | select | Yes | Pass; Not pass; Not tested; N/A |
+
+### Result and corrective action
+
+| Field | Type | Required | Options |
+|---|---|---|---|
+| Overall result | select | Yes | Pass; Not pass; Not tested; N/A |
+| Action | select | Yes | Fit for use; Adjust and reverify; Remove from service |
+| Corrective action | textarea | No |  |
+
+### Review and remarks
+
+| Field | Type | Required | Options |
+|---|---|---|---|
+| Remarks | textarea | No |  |
+| Recorded by | text | No |  |
+| Checked by | text | No |  |
+| Reviewed by | text | No |  |
+| Approved by | text | No |  |

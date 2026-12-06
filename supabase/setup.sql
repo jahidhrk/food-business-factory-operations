@@ -8,7 +8,7 @@ create table if not exists public.factory_workspace (
 );
 create table if not exists public.factory_sessions (
  token_hash text primary key check (length(token_hash)=64),
- department text not null check (department in ('admin','receiving','warehouse','planning','production','qc','laboratory','dispatch','management')),
+ department text not null check (department in ('rd','admin','receiving','warehouse','planning','production','qc','laboratory','dispatch','management')),
  expires_at timestamptz not null,
  created_at timestamptz not null default now()
 );

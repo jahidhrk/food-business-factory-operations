@@ -22,7 +22,7 @@ The Edge Function gets its server credential from Supabase's runtime environment
 
 The engine validates required fields, role permissions, units, expiration, quantities, batch QC prerequisites, nonconformance holds, stock posting and rework genealogy. Approval and stock effects are saved together in the workspace. Approved posted stock/order records are locked; appropriate records support correction copies preserving earlier history.
 
-All nine published demo accounts share one factory workspace. Shared credentials are intended for synthetic demonstrations, not confidential factory information. The account roster/password are source-controlled for the owner's stated demo purpose. No self-registration or user-editable authorization metadata is used.
+All seven published demo accounts share one factory workspace. Shared credentials are intended for synthetic demonstrations, not confidential factory information. The account roster/password are source-controlled for the owner's stated demo purpose. No self-registration or user-editable authorization metadata is used.
 
 ## Hosting and updates
 

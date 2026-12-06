@@ -17,20 +17,18 @@ Password for every department: **`Demo123!`**.
 | Department | User ID |
 | --- | --- |
 | Administrator | `admin.demo` |
-| Receiving | `receiving.demo` |
-| Warehouse | `warehouse.demo` |
-| Planning | `planning.demo` |
 | Production | `production.demo` |
-| Quality Control | `qc.demo` |
+| R&D | `rd.demo` |
+| Warehouse | `warehouse.demo` |
 | Laboratory | `laboratory.demo` |
-| Dispatch | `dispatch.demo` |
-| Management | `management.demo` |
+| QC | `qc.demo` |
+| Management (read-only) | `management.demo` |
 
 These are deliberately public showcase credentials. All departments share one factory workspace. Server-issued sessions last eight hours and are revoked on sign-out. Roles are derived on the server from the logged-in account; management is read-only.
 
 ## What is included
 
-- 18 source-mapped paper form types plus Production Order and Material Issue, with 502 form field definitions.
+- 18 source-mapped paper form types plus Production Planning, Material Issue by Production and Measuring Device Verification (21 forms).
 - Receiving, warehouse, planning, production, quality, laboratory, finished-goods and dispatch workflows.
 - Drafts, repeated rows, submission, approval, return, rejection, correction copies and record history.
 - Stock receipts, issues, finished-goods receipt and customer dispatch with quantity and expiry checks.
@@ -87,3 +85,15 @@ The older Sites/Vinext server routes remain as an implementation reference; they
 37 automated tests cover workflows, role validation, session expiry/revocation, shared saves, optimistic concurrency and attachments. The frontend build and TypeScript checks pass locally. Live database and browser verification still require the owner to finish the dashboard deployment steps.
 
 This is a showcase, not a validated factory production system. Shared published passwords and role-based demo actors are not independent employee identities or legally signed approvals. Free hosting quotas apply; Supabase may pause inactive free projects.
+
+## Department allocation
+
+| Department | Forms |
+|---|---|
+| Production | Material Issue by Production; Production Planning; Product Packing & Transfer Record |
+| R&D | Premix Checking Report; Sieving Report; Premix Preparation Monitoring Form |
+| Warehouse | Packing & Warehouse Receiving Report |
+| Laboratory | Measuring Device Verification |
+| QC | All remaining forms and reports, including receiving, process monitoring, water/swab testing, product analysis, cold storage and dispatch |
+
+Creation, editing, submission, correction copies and attachments follow this allocation. QC reviews submitted records; Admin has full access. Existing record IDs, history and stock are preserved. Old receiving/planning/dispatch demo accounts are retired. Measuring Device Verification is a new digital template whose procedure, tolerance and retention must be confirmed by the factory.

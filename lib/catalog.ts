@@ -1,13 +1,11 @@
-export type Role = 'admin'|'receiving'|'warehouse'|'planning'|'production'|'qc'|'laboratory'|'dispatch'|'management';
+export type Role = 'rd'|'admin'|'receiving'|'warehouse'|'planning'|'production'|'qc'|'laboratory'|'dispatch'|'management';
 export const roles: {id:Role;name:string;person:string;description:string}[] = [
 {id:'admin',name:'Administrator',person:'Demo Administrator',description:'All departments, master data and workflow controls'},
-{id:'receiving',name:'Receiving',person:'Receiving Officer',description:'Incoming materials, supplier lots and inspection requests'},
-{id:'warehouse',name:'Warehouse',person:'Warehouse Officer',description:'Stock, material issues, cold rooms and FG receipts'},
-{id:'planning',name:'Planning',person:'Planning Officer',description:'Production orders, batch targets and requirements'},
-{id:'production',name:'Production',person:'Production Operator',description:'Preparation, processing, cooking and packing'},
-{id:'qc',name:'Quality Control',person:'QC Manager',description:'Inspection, release, holds and corrective actions'},
-{id:'laboratory',name:'Laboratory',person:'Laboratory Analyst',description:'Water, swab and finished-product testing'},
-{id:'dispatch',name:'Dispatch',person:'Dispatch Officer',description:'Vehicle checks, customer deliveries and lot allocation'},
+{id:'production',name:'Production',person:'Production Officer',description:'Material issue, production planning, packing and transfer'},
+{id:'rd',name:'R&D',person:'R&D Officer',description:'Premix checking, sieving and premix preparation'},
+{id:'warehouse',name:'Warehouse',person:'Warehouse Officer',description:'Packing and warehouse receiving'},
+{id:'laboratory',name:'Laboratory',person:'Laboratory Analyst',description:'Measuring device verification'},
+{id:'qc',name:'Quality Control',person:'QC Manager',description:'All remaining forms, inspection, testing, release and corrective actions'},
 {id:'management',name:'Management',person:'Factory Manager',description:'Read-only oversight, traceability and reports'}
 ];
 export type Field = {key:string;label:string;type:string;options?:string[];required?:boolean;hint?:string};
@@ -46,6 +44,21 @@ sec('decision','Disposition',[s('Quantity check',['On PO required','Less than ac
 {id:'planning',name:'Production Order',short:'Production planning',department:'planning',creators:['planning'],reviewers:['planning'],page:null,code:'DIG/PLAN-001',retention:'Configure with the factory',description:'Digital extension: schedule an order and create its unique production batch.',effect:'Approval creates a planned production batch.',sections:[sec('header','Production order',[txt('Batch ID',true),txt('Product name',true),txt('Product code'),n('Target quantity (kg)',true),d('Scheduled date',true),s('Shift',['Day','Night'],true),txt('Production line',true),txt('Recipe version'),txt('Order reference'),s('Priority',['Normal','High'],true)]),sec('requirements','Material requirements',[txt('Material',true),n('Required quantity',true),s('Unit',['kg','g','pack','pcs','L'],true)],true),sign]},
 {id:'issue',name:'Material Issue to Production',short:'Material issue',department:'warehouse',creators:['warehouse'],reviewers:['warehouse'],page:null,code:'DIG/WH-001',retention:'Configure with the factory',description:'Digital extension: deduct released raw materials and link them to production.',batch:true,effect:'Approval deducts stock and records batch input genealogy.',sections:[sec('header','Issue details',[d('Issue date',true),txt('Issued by'),txt('Received by production')]),sec('rows','Lot allocations',[txt('Inventory lot ID',true),n('Issue quantity',true),s('Unit',['kg','g','pack','pcs','L'],true)],true),sign]}
 ];
+// Additional digital form requested in the department allocation; no source-page claim.
+forms.push({id:'device_verification',name:'Measuring Device Verification',short:'Device verification',department:'laboratory',creators:['laboratory'],reviewers:['qc'],page:null,code:'DIG/LAB-001',retention:'To be confirmed by factory',description:'Verify measuring devices against a reference and record tolerance, results and corrective action.',sections:[
+sec('header','Device and reference details',[d('Verification date',true),txt('Device ID',true),txt('Device name',true),s('Device type',['Balance / scale','Thermometer','pH meter','Pressure gauge','Other'],true),txt('Location',true),txt('Reference device ID',true),txt('Reference certificate number'),d('Reference valid until',true),txt('Approved procedure reference',true),txt('Verified by',true),d('Next verification due',true)]),
+sec('readings','Verification readings',[txt('Test point',true),n('Reference reading',true),n('Device reading',true),txt('Unit',true),n('Permitted absolute error',true),s('Result',pass,true)],true),
+sec('decision','Result and corrective action',[s('Overall result',pass,true),s('Action',['Fit for use','Adjust and reverify','Remove from service'],true),memo('Corrective action')]),sign]});
+export const departmentAllocation:Record<string,Role>={issue:'production',planning:'production',packing_transfer:'production',premix_check:'rd',sieving:'rd',premix_prep:'rd',fg_receipt:'warehouse',device_verification:'laboratory'};
+for(const form of forms){
+ form.department=departmentAllocation[form.id]||'qc';
+ form.creators=[form.department];
+ form.reviewers=['qc'];
+}
+Object.assign(forms.find(f=>f.id==='issue')!,{name:'Material Issue by Production',short:'Material issue by production'});
+Object.assign(forms.find(f=>f.id==='planning')!,{name:'Production Planning',short:'Production planning'});
+Object.assign(forms.find(f=>f.id==='packing_transfer')!,{name:'Product Packing & Transfer Record',short:'Product packing & transfer'});
+Object.assign(forms.find(f=>f.id==='fg_receipt')!,{name:'Packing & Warehouse Receiving Report',short:'Packing & warehouse receiving'});
 export const formById=Object.fromEntries(forms.map(x=>[x.id,x])) as Record<string,FormDef>;
 export const requiredBatchChecks=['grinding','sausage','steam','post_heat','metal','product_lab','packing_transfer'];
 export function blankData(def:FormDef):Record<string,any>{return Object.fromEntries(def.sections.map(s=>[s.id,s.repeat?(s.initial?structuredClone(s.initial):[{}]):{}]));}

@@ -47,7 +47,7 @@ Do not change your account's existing portfolio Pages settings or add a custom d
 5. Confirm **management.demo** can view records but cannot edit master data.
 6. Upload a small PDF to a draft as an authorized department; download it again.
 
-All nine IDs and the demo password appear on the login page. All users share the same demo factory. Use synthetic showcase information only: the demo password is intentionally published.
+All seven IDs and the demo password appear on the login page. All users share the same demo factory. Use synthetic showcase information only: the demo password is intentionally published.
 
 ## If something does not work
 

@@ -32,7 +32,7 @@ async function session(req:Request){
  if(!/^[a-f0-9]{64}$/.test(token))throw new HttpError(401,'Sign in with your demo account.');
  const tokenHash=await hash(token);
  const rows:any[]=await(await service(`/rest/v1/factory_sessions?token_hash=eq.${tokenHash}&select=department,expires_at`)).json();
- if(!rows[0]||new Date(rows[0].expires_at).getTime()<=Date.now())throw new HttpError(401,'Your session expired. Sign in again.');
+ if(!rows[0]||!roles.some(role=>role.id===rows[0].department)||new Date(rows[0].expires_at).getTime()<=Date.now())throw new HttpError(401,'Your session expired. Sign in again.');
  return {role:rows[0].department as Role,tokenHash};
 }
 function data(row:{payload:State;version:number},role:Role){return {state:{...row.payload,profile:role},version:row.version,user:{name:roles.find(r=>r.id===role)!.person,email:`${role}.demo`}};}
