@@ -87,7 +87,6 @@ Record deliveries and lot-level inspection before material release.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -119,7 +118,6 @@ Record washing, solution preparation and cleaning checks.
 | Water (L) | number | No |  |
 | NaHCO3 (g) | number | No |  |
 | NaHCO3 PDD code | text | No |  |
-| Solution checked by | text | No |  |
 | Dipping observation 1 | text | No |  |
 | Dipping observation 2 | text | No |  |
 | Dipping observation 3 | text | No |  |
@@ -138,7 +136,6 @@ Record washing, solution preparation and cleaning checks.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -184,7 +181,6 @@ Capture material weight, sieve checks and foreign-material findings.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -229,7 +225,6 @@ Verify premix pack weights, labels and seals.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -276,7 +271,6 @@ Versioned recipe ingredients and preparation checks for each premix batch.
 | Prepared batch number | text | Yes |  |
 | Actual weight (g) | number | Yes |  |
 | Preparation verified | select | Yes | Pass; Not pass; Not tested; N/A |
-| Checked by | text | No |  |
 
 ### Review and remarks
 
@@ -284,7 +278,6 @@ Versioned recipe ingredients and preparation checks for each premix batch.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -357,7 +350,6 @@ Microbial and chemical results for water, staff or equipment samples.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -400,7 +392,6 @@ Track input meat, grinding settings and measured temperatures.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -445,7 +436,6 @@ Track authorized rework quantities and the destination batch.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -506,7 +496,6 @@ Capture formulation inputs, silent-cutter settings and linking checks.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -556,7 +545,6 @@ Hold affected batches and record an authorized disposition.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -608,7 +596,6 @@ Record finished-product microbiological and pH results.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -675,7 +662,6 @@ CCP 1B cycle readings, corrective actions and QC verification.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -733,7 +719,6 @@ Track product through drying, cooling, packing and blast freezing.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -794,7 +779,6 @@ CCP 2P detector checks, holds and corrective-action rechecks.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -836,7 +820,6 @@ Log room and product temperatures with corrective-action follow-up.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -882,7 +865,6 @@ Reconcile packaging counts and authorize a warehouse transfer.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -929,7 +911,6 @@ Receive a released production batch into finished-goods inventory.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -984,7 +965,6 @@ Allocate released finished-goods lots to customer deliveries.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -1028,7 +1008,6 @@ Digital extension: schedule an order and create its unique production batch.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -1065,7 +1044,6 @@ Digital extension: deduct released raw materials and link them to production.
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
@@ -1121,6 +1099,5 @@ Verify measuring devices against a reference and record tolerance, results and c
 |---|---|---|---|
 | Remarks | textarea | No |  |
 | Recorded by | text | No |  |
-| Checked by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
