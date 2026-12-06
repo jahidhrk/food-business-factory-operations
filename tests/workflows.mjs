@@ -42,3 +42,22 @@ test('department allocation grants creation only to the assigned department and 
 function deviceData(){return {header:{verification_date:'2026-12-06',device_id:'SCALE-TEST',device_name:'Test scale',device_type:'Balance / scale',location:'Lab',reference_device_id:'REF-TEST',reference_valid_until:'2027-12-06',approved_procedure_reference:'TEST-PROC',verified_by:'Test analyst',next_verification_due:'2027-01-06'},readings:[{test_point:'100',reference_reading:'100',device_reading:'100.1',unit:'g',permitted_absolute_error:'0.2',result:'Pass'}],decision:{overall_result:'Pass',action:'Fit for use'},sign:{}};}
 test('laboratory submits device verification and QC approves passing readings',()=>{let s=fresh();s.profile='laboratory';let id;[s,id]=save(s,'device_verification',deviceData());s=act(s,{type:'submit',id});assert.throws(()=>act(s,{type:'approve',id,note:'test'}),/cannot review/);s.profile='qc';s=act(s,{type:'approve',id,note:'Reference and tolerance verified'});assert.equal(s.records.find(r=>r.id===id).status,'Approved');});
 test('device approval rejects out-of-tolerance readings and expired references',()=>{for(const failure of ['reading','reference']){const data=deviceData();if(failure==='reading')data.readings[0].device_reading='102';else data.header.reference_valid_until='2025-01-01';let [s,id]=save(fresh(),'device_verification',data);assert.throws(()=>submitApprove(s,id),failure==='reading'?/permitted absolute error/:/reference must be valid/);}});
+
+test('vegetable entries default to 12 observations and preserve added observations independently',async()=>{
+ const {sectionFields}=await import(`${out}/catalog.mjs`);
+ const def=formById.vegetable,section=def.sections.find(s=>s.id==='rows');
+ assert.equal(sectionFields(def,section).filter(f=>f.key.startsWith('dipping_observation_')).length,12);
+ const data=blankData(def);data.rows=[{dipping_observation_1:'Existing observation',dipping_observation_12:'Twelfth',dipping_observation_13:'Extra',dipping_observation_14:''},{dipping_observation_1:'Second vegetable'}];
+ let [s,id]=save(fresh(),'vegetable',data);const saved=s.records.find(r=>r.id===id);
+ assert.equal(saved.data.rows[0].dipping_observation_13,'Extra');
+ assert.equal(saved.data.rows[0].dipping_observation_14,'');
+ assert.equal(saved.data.rows[1].dipping_observation_13,undefined);
+ assert.equal(sectionFields(def,section,[saved.data.rows[0]]).filter(f=>f.key.startsWith('dipping_observation_')).length,14);
+ assert.equal(sectionFields(def,section,[saved.data.rows[1]]).filter(f=>f.key.startsWith('dipping_observation_')).length,12);
+ assert.ok(sectionFields(def,section,saved.data.rows).some(f=>f.key==='dipping_observation_14'));
+ const reopened=structuredClone(saved.data);reopened.rows[0].dipping_observation_14='Later value';
+ s=act(s,{type:'save',id,form:'vegetable',data:reopened});assert.equal(s.records.find(r=>r.id===id).data.rows[0].dipping_observation_14,'Later value');
+ const unrelated=blankData(formById.sieving);unrelated.rows=[{dipping_observation_13:'Not allowed here'}];
+ const [other]=save(fresh(),'sieving',unrelated);assert.equal(other.records[0].data.rows[0].dipping_observation_13,undefined);
+ const invalid=structuredClone(data);invalid.rows[0].dipping_observation_13='x'.repeat(3001);assert.throws(()=>save(fresh(),'vegetable',invalid),/too long/);
+});

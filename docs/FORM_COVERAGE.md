@@ -92,6 +92,8 @@ Record deliveries and lot-level inspection before material release.
 
 ## Fresh Vegetable Cleaning Record
 
+Use **+ Add dipping observation** within each vegetable-cleaning entry to add more observations. Additional values persist on save and appear in record views, printouts and exports.
+
 - Source: page 3
 - Reference: REC/QC-037
 - Department: qc
@@ -124,6 +126,12 @@ Record washing, solution preparation and cleaning checks.
 | Dipping observation 4 | text | No |  |
 | Dipping observation 5 | text | No |  |
 | Dipping observation 6 | text | No |  |
+| Dipping observation 7 | text | No |  |
+| Dipping observation 8 | text | No |  |
+| Dipping observation 9 | text | No |  |
+| Dipping observation 10 | text | No |  |
+| Dipping observation 11 | text | No |  |
+| Dipping observation 12 | text | No |  |
 | Deviation note | textarea | No |  |
 | Second rinse with water | select | Yes | Yes; No; N/A |
 | Label PDD | date | No |  |
