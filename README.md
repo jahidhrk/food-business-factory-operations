@@ -28,7 +28,7 @@ These are deliberately public showcase credentials. All departments share one fa
 
 ## What is included
 
-- 18 source-mapped paper form types plus Production Planning, Material Issue by Production and Measuring Device Verification (21 forms).
+- 21 defined forms; Product laboratory is temporarily inactive, leaving 20 active forms.
 - Receiving, warehouse, planning, production, quality, laboratory, finished-goods and dispatch workflows.
 - Drafts, repeated rows, submission, approval, return, rejection, correction copies and record history.
 - Stock receipts, issues, finished-goods receipt and customer dispatch with quantity and expiry checks.
@@ -93,7 +93,13 @@ This is a showcase, not a validated factory production system. Shared published 
 | Production | Material Issue by Production; Production Planning; Product Packing & Transfer Record |
 | R&D | Premix Checking Report; Sieving Report; Premix Preparation Monitoring Form |
 | Warehouse | Packing & Warehouse Receiving Report |
-| Laboratory | Measuring Device Verification |
-| QC | All remaining forms and reports, including receiving, process monitoring, water/swab testing, product analysis, cold storage and dispatch |
+| Laboratory | Measuring Device Verification; Water & Swab Testing Report |
+| QC | All remaining forms and reports, including receiving, process monitoring, cold storage and dispatch |
 
 Creation, editing, submission, correction copies and attachments follow this allocation. QC reviews submitted records; Admin has full access. Existing record IDs, history and stock are preserved. Old receiving/planning/dispatch demo accounts are retired. Measuring Device Verification is a new digital template whose procedure, tolerance and retention must be confirmed by the factory.
+
+## Document control and inactive forms
+
+Admin → Master data → Document control maintains the code, revision number and revision date for every active document. New records snapshot that configuration. Saved records retain their original document revision when the template changes, independently of their edit revision. Document-control changes are audited; exports and print views include the saved document identity. Legacy records without a recorded template revision show “not recorded”. Material Receiving defaults to the requested REC/QC-004 (REV 4: 5-12-26); other revision numbers/dates require administrator confirmation rather than invented values.
+
+Water & Swab Testing belongs to Laboratory. Product laboratory is temporarily disabled in the active catalog and server write permissions, and is excluded from required batch checks, including previously saved settings. Existing historical data is retained.

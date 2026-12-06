@@ -293,8 +293,8 @@ Versioned recipe ingredients and preparation checks for each premix batch.
 
 - Source: page 7
 - Reference: REC/LAB-005
-- Department: qc
-- Record entry: qc
+- Department: laboratory
+- Record entry: laboratory
 - Review: qc
 - Retention note: 1 year (source)
 
@@ -1109,3 +1109,7 @@ Verify measuring devices against a reference and record tolerance, results and c
 | Recorded by | text | No |  |
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
+
+## Document revision control
+
+Every form has a stable internal ID and a configurable document code, revision and revision date. Admin configures current versions from Master data. New records snapshot the version, while existing records retain their saved metadata. Legacy version details are not inferred. Product laboratory is temporarily inactive and excluded from mandatory batch checks.

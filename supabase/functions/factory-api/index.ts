@@ -48,7 +48,7 @@ forms.push({ id: 'device_verification', name: 'Measuring Device Verification', s
         sec('readings', 'Verification readings', [txt('Test point', true), n('Reference reading', true), n('Device reading', true), txt('Unit', true), n('Permitted absolute error', true), s('Result', pass, true)], true),
         sec('decision', 'Result and corrective action', [s('Overall result', pass, true), s('Action', ['Fit for use', 'Adjust and reverify', 'Remove from service'], true), memo('Corrective action')]), sign
     ] });
-export const departmentAllocation = { issue: 'production', planning: 'production', packing_transfer: 'production', premix_check: 'rd', sieving: 'rd', premix_prep: 'rd', fg_receipt: 'warehouse', device_verification: 'laboratory' };
+export const departmentAllocation = { issue: 'production', planning: 'production', packing_transfer: 'production', premix_check: 'rd', sieving: 'rd', premix_prep: 'rd', fg_receipt: 'warehouse', device_verification: 'laboratory', water_lab: 'laboratory' };
 for (const form of forms) {
     form.department = departmentAllocation[form.id] || 'qc';
     form.creators = [form.department];
@@ -58,14 +58,15 @@ Object.assign(forms.find(f => f.id === 'issue'), { name: 'Material Issue by Prod
 Object.assign(forms.find(f => f.id === 'planning'), { name: 'Production Planning', short: 'Production planning' });
 Object.assign(forms.find(f => f.id === 'packing_transfer'), { name: 'Product Packing & Transfer Record', short: 'Product packing & transfer' });
 Object.assign(forms.find(f => f.id === 'fg_receipt'), { name: 'Packing & Warehouse Receiving Report', short: 'Packing & warehouse receiving' });
+forms.find(form => form.id === 'product_lab').active = false;
 export const formById = Object.fromEntries(forms.map(x => [x.id, x]));
-export const requiredBatchChecks = ['grinding', 'sausage', 'steam', 'post_heat', 'metal', 'product_lab', 'packing_transfer'];
+export const requiredBatchChecks = ['grinding', 'sausage', 'steam', 'post_heat', 'metal', 'packing_transfer'];
 export function blankData(def) { return Object.fromEntries(def.sections.map(s => [s.id, s.repeat ? (s.initial ? structuredClone(s.initial) : [{}]) : {}])); }
 export const processSteps = [
     { number: '01', name: 'Receive & inspect', description: 'Material, vegetables, flour, premix, casing, packaging and water sources.', forms: ['receiving', 'water_lab'] },
     { number: '02', name: 'Store & prepare', description: 'Cold storage, vegetable cleaning, sieving and premix preparation.', forms: ['chiller', 'vegetable', 'sieving', 'premix_prep', 'premix_check'] },
     { number: '03', name: 'Plan & process', description: 'Issue released lots, grind meat, mix ingredients and link sausage.', forms: ['planning', 'issue', 'grinding', 'sausage'] },
-    { number: '04', name: 'Cook & verify', description: 'Showering, steam-box cooking, laboratory tests and deviation control.', forms: ['steam', 'product_lab', 'nc', 'nc_balance'] },
+    { number: '04', name: 'Cook & verify', description: 'Showering, steam-box cooking, laboratory tests and deviation control.', forms: ['steam', 'nc', 'nc_balance'] },
     { number: '05', name: 'Pack & release', description: 'Drying, cooling, peeling/cutting, sealing, metal detection and freezing.', forms: ['post_heat', 'metal', 'packing_transfer'] },
     { number: '06', name: 'Store & dispatch', description: 'Warehouse receipt, storage monitoring and customer delivery.', forms: ['fg_receipt', 'chiller', 'dispatch'] }
 ];
@@ -83,8 +84,8 @@ export function sectionFields(def, section, rows = []) {
 export const uid = (prefix) => `${prefix}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 export const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 export const now = () => new Date().toISOString();
-export const canCreate = (role, def) => role === 'admin' || !!role && def.creators.includes(role);
-export const canReview = (role, def) => role === 'admin' || !!role && def.reviewers.includes(role);
+export const canCreate = (role, def) => def.active !== false && (role === 'admin' || !!role && def.creators.includes(role));
+export const canReview = (role, def) => def.active !== false && (role === 'admin' || !!role && def.reviewers.includes(role));
 export const person = (role) => roles.find(x => x.id === role)?.person || 'Demo user';
 const num = (v) => { const x = Number(v); if (!Number.isFinite(x))
     throw Error('Enter a valid numeric quantity.'); return x; };
@@ -107,7 +108,11 @@ export function batchBlocked(s, id, seen = new Set(), allowAuthorizedRework = fa
     const authorizedRework = allowAuthorizedRework && activeNC.some(r => r.status === 'Approved' && r.data.rows.every((x) => ['Approved rework', 'Release after correction'].includes(x.disposition)));
     return explicitHold || b.status === 'Rejected' || (b.status === 'Hold' && !authorizedRework) || b.inputs.some(i => s.lots.find(l => l.id === i.lot)?.status !== 'Released') || b.parents.some(p => batchBlocked(s, p, new Set(seen), true));
 }
-export function missingChecks(s, id) { return s.settings.requiredChecks.filter(f => !s.records.some(r => r.batch === id && r.form === f && effectiveApproved(s, r))); }
+export function currentDocumentControl(s, form) { return structuredClone(s.settings.documentControls?.[form] || { code: formById[form].code, revision: form === 'receiving' ? 4 : null, effectiveDate: form === 'receiving' ? '2026-12-05' : '' }); }
+export function recordDocumentControl(r) { return r.documentControl || { code: formById[r.form].code, revision: null, effectiveDate: '' }; }
+export function documentControlLabel(c) { const date = c.effectiveDate ? c.effectiveDate.split('-').reverse().map((part, i) => i < 2 ? String(Number(part)) : part.slice(-2)).join('-') : ''; return `${c.code} (REV ${c.revision ?? 'not recorded'}${date ? ': ' + date : ''})`; }
+export function activeRequiredChecks(s) { return s.settings.requiredChecks.filter(id => formById[id]?.active !== false); }
+export function missingChecks(s, id) { return activeRequiredChecks(s).filter(f => !s.records.some(r => r.batch === id && r.form === f && effectiveApproved(s, r))); }
 function validateShape(data, def) { requireCondition(data && typeof data === 'object' && !Array.isArray(data), 'Invalid form data.'); const cleaned = {}; for (const section of def.sections) {
     let rows = section.repeat ? (Array.isArray(data[section.id]) ? data[section.id] : []) : [data[section.id] || {}];
     requireCondition(rows.length <= 120, 'A section supports up to 120 rows.');
@@ -290,6 +295,19 @@ export function execute(input, cmd) {
         return s;
     }
     requireCondition(s.profile, 'Choose a department profile first.');
+    if (cmd.type === 'document_control') {
+        requireCondition(s.profile === 'admin', 'Only the administrator can update document control.');
+        requireCondition(formById[cmd.form], 'Unknown form.');
+        const value = cmd.control;
+        requireCondition(value && typeof value.code === 'string' && /^[A-Za-z0-9][A-Za-z0-9 /_.-]{1,59}$/.test(value.code.trim()), 'Enter a valid document code (2–60 characters).');
+        requireCondition(Number.isInteger(value.revision) && value.revision >= 0 && value.revision <= 9999, 'Enter a revision number from 0 to 9999.');
+        requireCondition(/^\d{4}-\d{2}-\d{2}$/.test(value.effectiveDate) && !isNaN(Date.parse(value.effectiveDate)) && new Date(value.effectiveDate).toISOString().slice(0, 10) === value.effectiveDate, 'Enter a valid revision date.');
+        const previous = currentDocumentControl(s, cmd.form);
+        const control = { code: value.code.trim(), revision: value.revision, effectiveDate: value.effectiveDate };
+        s.settings.documentControls = { ...s.settings.documentControls, [cmd.form]: control };
+        audit(s, 'Document control updated', cmd.form, `${documentControlLabel(previous)} → ${documentControlLabel(control)}`);
+        return s;
+    }
     if (cmd.type === 'master') {
         requireCondition(s.profile === 'admin', 'Only the administrator can edit master data.');
         const row = cmd.entry;
@@ -317,7 +335,9 @@ export function execute(input, cmd) {
         const batch = String(cmd.batch || '').trim().slice(0, 100);
         if (def.batch)
             requireCondition(!batch || s.batches.some(b => b.id === batch), 'Select an existing production batch.');
-        const r = existing || { id: uid(def.code.replace(/[^A-Z]/g, '').slice(0, 6)), form: def.id, batch, status: 'Draft', data, createdAt: now(), updatedAt: now(), createdBy: person(s.profile), revision: 0, history: [], attachments: [] };
+        const r = existing || { documentControl: currentDocumentControl(s, def.id), id: uid(def.code.replace(/[^A-Z]/g, '').slice(0, 6)), form: def.id, batch, status: 'Draft', data, createdAt: now(), updatedAt: now(), createdBy: person(s.profile), revision: 0, history: [], attachments: [] };
+        if (!r.documentControl)
+            r.documentControl = recordDocumentControl(r);
         r.data = data;
         r.batch = batch;
         r.status = 'Draft';

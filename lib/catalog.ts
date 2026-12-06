@@ -10,7 +10,7 @@ export const roles: {id:Role;name:string;person:string;description:string}[] = [
 ];
 export type Field = {key:string;label:string;type:string;options?:string[];required?:boolean;hint?:string};
 export type Section = {id:string;title:string;fields:Field[];repeat?:boolean;initial?:Record<string,string>[]};
-export type FormDef={id:string;name:string;short:string;department:Role;creators:Role[];reviewers:Role[];page:number|null;code:string;retention:string;description:string;sections:Section[];batch?:boolean;effect?:string};
+export type FormDef={active?:boolean;id:string;name:string;short:string;department:Role;creators:Role[];reviewers:Role[];page:number|null;code:string;retention:string;description:string;sections:Section[];batch?:boolean;effect?:string};
 const key=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 export function f(label:string,type='text',options?:string[],required=false):Field{return {key:key(label),label,type,options,required};}
 const n=(s:string,req=false)=>f(s,'number',undefined,req),d=(s:string,req=false)=>f(s,'date',undefined,req),t=(s:string)=>f(s,'time'),s=(label:string,values:string[],req=false)=>f(label,'select',values,req),txt=(label:string,req=false)=>f(label,'text',undefined,req),memo=(label:string)=>f(label,'textarea');
@@ -49,7 +49,7 @@ forms.push({id:'device_verification',name:'Measuring Device Verification',short:
 sec('header','Device and reference details',[d('Verification date',true),txt('Device ID',true),txt('Device name',true),s('Device type',['Balance / scale','Thermometer','pH meter','Pressure gauge','Other'],true),txt('Location',true),txt('Reference device ID',true),txt('Reference certificate number'),d('Reference valid until',true),txt('Approved procedure reference',true),txt('Verified by',true),d('Next verification due',true)]),
 sec('readings','Verification readings',[txt('Test point',true),n('Reference reading',true),n('Device reading',true),txt('Unit',true),n('Permitted absolute error',true),s('Result',pass,true)],true),
 sec('decision','Result and corrective action',[s('Overall result',pass,true),s('Action',['Fit for use','Adjust and reverify','Remove from service'],true),memo('Corrective action')]),sign]});
-export const departmentAllocation:Record<string,Role>={issue:'production',planning:'production',packing_transfer:'production',premix_check:'rd',sieving:'rd',premix_prep:'rd',fg_receipt:'warehouse',device_verification:'laboratory'};
+export const departmentAllocation:Record<string,Role>={issue:'production',planning:'production',packing_transfer:'production',premix_check:'rd',sieving:'rd',premix_prep:'rd',fg_receipt:'warehouse',device_verification:'laboratory',water_lab:'laboratory'};
 for(const form of forms){
  form.department=departmentAllocation[form.id]||'qc';
  form.creators=[form.department];
@@ -59,14 +59,15 @@ Object.assign(forms.find(f=>f.id==='issue')!,{name:'Material Issue by Production
 Object.assign(forms.find(f=>f.id==='planning')!,{name:'Production Planning',short:'Production planning'});
 Object.assign(forms.find(f=>f.id==='packing_transfer')!,{name:'Product Packing & Transfer Record',short:'Product packing & transfer'});
 Object.assign(forms.find(f=>f.id==='fg_receipt')!,{name:'Packing & Warehouse Receiving Report',short:'Packing & warehouse receiving'});
+forms.find(form=>form.id==='product_lab')!.active=false;
 export const formById=Object.fromEntries(forms.map(x=>[x.id,x])) as Record<string,FormDef>;
-export const requiredBatchChecks=['grinding','sausage','steam','post_heat','metal','product_lab','packing_transfer'];
+export const requiredBatchChecks=['grinding','sausage','steam','post_heat','metal','packing_transfer'];
 export function blankData(def:FormDef):Record<string,any>{return Object.fromEntries(def.sections.map(s=>[s.id,s.repeat?(s.initial?structuredClone(s.initial):[{}]):{}]));}
 export const processSteps=[
 {number:'01',name:'Receive & inspect',description:'Material, vegetables, flour, premix, casing, packaging and water sources.',forms:['receiving','water_lab']},
 {number:'02',name:'Store & prepare',description:'Cold storage, vegetable cleaning, sieving and premix preparation.',forms:['chiller','vegetable','sieving','premix_prep','premix_check']},
 {number:'03',name:'Plan & process',description:'Issue released lots, grind meat, mix ingredients and link sausage.',forms:['planning','issue','grinding','sausage']},
-{number:'04',name:'Cook & verify',description:'Showering, steam-box cooking, laboratory tests and deviation control.',forms:['steam','product_lab','nc','nc_balance']},
+{number:'04',name:'Cook & verify',description:'Showering, steam-box cooking, laboratory tests and deviation control.',forms:['steam','nc','nc_balance']},
 {number:'05',name:'Pack & release',description:'Drying, cooling, peeling/cutting, sealing, metal detection and freezing.',forms:['post_heat','metal','packing_transfer']},
 {number:'06',name:'Store & dispatch',description:'Warehouse receipt, storage monitoring and customer delivery.',forms:['fg_receipt','chiller','dispatch']}
 ];

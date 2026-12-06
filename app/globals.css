@@ -11,3 +11,5 @@
 
 .workspace-back{margin-bottom:16px}
 @media print{.workspace-back{display:none!important}}
+
+.document-control-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 0;margin-top:24px;border-top:1px solid #dce5dd;font-size:12px}.document-control-footer strong{font-family:monospace}
