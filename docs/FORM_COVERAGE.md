@@ -900,7 +900,6 @@ Receive a released production batch into finished-goods inventory.
 
 | Field | Type | Required | Options |
 |---|---|---|---|
-| Product code | text | No |  |
 | Product name | text | Yes |  |
 | Size (g) | number | Yes |  |
 | Lot number | text | Yes |  |

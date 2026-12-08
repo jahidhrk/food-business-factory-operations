@@ -15,7 +15,7 @@ export async function factoryApi(path:string,init:RequestInit={}):Promise<Respon
  if(logout)endpoint='logout';
  const response=await fetch(`${supabaseUrl}/functions/v1/factory-api/${endpoint}`,{...init,headers});
  if(logout&&response.ok){localStorage.removeItem(sessionKey);return Response.json(empty());}
- if(response.status===401&&!login){localStorage.removeItem(sessionKey);if(path==='/api/operations')return Response.json(empty());}
+ if(response.status===401&&!login){localStorage.removeItem(sessionKey);if(path==='/api/operations'&&(!init.method||init.method==='GET'))return Response.json(empty());}
  if(login&&response.ok){const payload:any=await response.json();localStorage.setItem(sessionKey,payload.token);delete payload.token;return Response.json(payload);}
  return response;
 }
