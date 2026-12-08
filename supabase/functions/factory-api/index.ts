@@ -212,6 +212,28 @@ function consume(s, r, rows, quantityKey, type) {
         }
     }
 }
+export function packingTransferBalance(s, transferId) {
+    const transfer = s.records.find(record => record.id === transferId && record.form === 'packing_transfer' && record.status === 'Approved');
+    if (!transfer)
+        return null;
+    const produced = round((transfer.data.rows || []).reduce((sum, row) => sum + num(row.actual_produced_packs), 0));
+    const receipts = s.records.filter(record => record.form === 'fg_receipt' && record.status === 'Approved' && record.data.header?.packing_transfer_record_id === transferId);
+    const received = round(receipts.flatMap(record => record.data.rows || []).reduce((sum, row) => sum + num(row.quantity_packs), 0));
+    return { transfer, produced, received, remaining: Math.max(0, round(produced - received)), receiptIds: receipts.map(record => record.id) };
+}
+export function receiptTransferProblem(s, r) {
+    if (r.form !== 'fg_receipt')
+        return '';
+    const balance = packingTransferBalance(s, r.data.header?.packing_transfer_record_id || '');
+    if (!balance || balance.transfer.batch !== r.batch)
+        return 'Select an approved packing transfer for this batch.';
+    const total = round((r.data.rows || []).reduce((sum, row) => sum + Number(row.quantity_packs || 0), 0));
+    if (!Number.isFinite(total) || total <= 0)
+        return 'Enter a valid warehouse receipt quantity greater than zero.';
+    if (total > balance.remaining)
+        return `Warehouse receipt exceeds the remaining approved packing-transfer quantity. ${balance.transfer.id}: approved ${balance.produced} packs; already received ${balance.received}; remaining ${balance.remaining}; this receipt ${total}. Select another approved transfer with sufficient balance, or ask Production to prepare and approve a new transfer for the additional goods.`;
+    return '';
+}
 function applyApproval(s, r) {
     const h = r.data.header || {}, rows = r.data.rows || [];
     if (r.form === 'receiving') {
@@ -240,11 +262,10 @@ function applyApproval(s, r) {
         requireCondition(!batchBlocked(s, r.batch), 'Batch or its input materials are on hold.');
         const missing = missingChecks(s, r.batch);
         requireCondition(!missing.length, `Complete these batch checks first: ${missing.map(x => formById[x].short).join(', ')}.`);
-        const transfer = s.records.find(x => x.id === h.packing_transfer_record_id && x.form === 'packing_transfer' && x.batch === r.batch && x.status === 'Approved');
-        requireCondition(transfer, 'Select an approved packing transfer for this batch.');
-        const priorReceived = s.records.filter(x => x.id !== r.id && x.form === 'fg_receipt' && x.status === 'Approved' && x.data.header.packing_transfer_record_id === transfer.id).flatMap(x => x.data.rows).reduce((sum, x) => sum + num(x.quantity_packs), 0);
-        const total = rows.reduce((a, x) => a + pos(x.quantity_packs), 0), produced = transfer.data.rows.reduce((a, x) => a + num(x.actual_produced_packs), 0);
-        requireCondition(total + priorReceived <= produced, 'Warehouse receipt exceeds the remaining approved packing-transfer quantity.');
+        for (const row of rows)
+            pos(row.quantity_packs);
+        const receiptProblem = receiptTransferProblem(s, r);
+        requireCondition(!receiptProblem, receiptProblem);
         for (const row of rows) {
             requireCondition(row.expiry_date >= row.manufacturing_date, 'Expiry must be on or after manufacturing date.');
             requireCondition(!s.lots.some(x => x.type === 'Finished goods' && x.batch === r.batch && x.code === row.lot_number), 'Finished-goods lot already exists for this batch.');
@@ -365,6 +386,10 @@ export function execute(input, cmd) {
         requireCondition(canCreate(s.profile, def), 'This department cannot submit this form.');
         requireCondition(['Draft', 'Returned'].includes(rec.status), 'Only drafts can be submitted.');
         validateRecord(rec);
+        if (rec.form === 'fg_receipt') {
+            const problem = receiptTransferProblem(s, rec);
+            requireCondition(!problem, problem);
+        }
         rec.status = 'Submitted';
         if (rec.form === 'nc') {
             const b = s.batches.find(x => x.id === rec.batch);

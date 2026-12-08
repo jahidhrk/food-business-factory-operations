@@ -25,7 +25,7 @@ test('negative or mismatched-unit allocations are rejected',()=>{for(const [quan
 test('expired materials cannot be issued',()=>{let s=submitApprove(fresh(),'DEMO-PLANNING');s.lots[0].expiry='2020-01-01';let id;[s,id]=save(s,'issue',issueData('RM-DEMO-001',2),'DEMO-HSS-1005-02');assert.throws(()=>submitApprove(s,id),/expired/);});
 test('submitting a nonconformance holds the batch and blocks delivery',()=>{let s=fresh();s=act(s,{type:'submit',id:'DEMO-NC'});assert.equal(s.batches[0].status,'Hold');assert.equal(s.lots.find(l=>l.id==='FG-DEMO-001').status,'Hold');assert(batchBlocked(s,s.batches[0].id));const d=structuredClone(s.records.find(r=>r.form==='dispatch').data);d.rows[0].quantity_packs='1';let id;[s,id]=save(s,'dispatch',d);assert.throws(()=>submitApprove(s,id),/not released/);});
 test('dispatch deducts released FG stock and preserves customer link',()=>{let s=fresh();const d=structuredClone(s.records.find(r=>r.form==='dispatch').data);d.rows[0].quantity_packs='4';d.rows[0].customer_name='Test customer';let id;[s,id]=save(s,'dispatch',d);s=submitApprove(s,id);assert.equal(s.lots.find(l=>l.id==='FG-DEMO-001').quantity,47);assert(s.movements.some(m=>m.record===id&&m.customer==='Test customer'&&m.delta===-4));});
-test('FG receipt requires every configured batch check',()=>{let s=fresh();s.records.find(r=>r.form==='metal').status='Draft';const d=structuredClone(s.records.find(r=>r.form==='fg_receipt').data);d.rows[0].lot_number='NEW-FG';let id;[s,id]=save(s,'fg_receipt',d,'DEMO-HSS-1005-01');assert.throws(()=>submitApprove(s,id),/Metal detection/);});
+test('FG receipt requires every configured batch check',()=>{let s=fresh();s.records.find(r=>r.form==='packing_transfer').data.rows[0].actual_produced_packs='126';s.records.find(r=>r.form==='metal').status='Draft';const d=structuredClone(s.records.find(r=>r.form==='fg_receipt').data);d.rows[0].lot_number='NEW-FG';let id;[s,id]=save(s,'fg_receipt',d,'DEMO-HSS-1005-01');assert.throws(()=>submitApprove(s,id),/Metal detection/);});
 test('already-received packing transfer cannot create duplicate FG stock',()=>{let s=fresh();const d=structuredClone(s.records.find(r=>r.form==='fg_receipt').data);d.rows[0].lot_number='NEW-FG';let id;[s,id]=save(s,'fg_receipt',d,'DEMO-HSS-1005-01');assert.throws(()=>submitApprove(s,id),/remaining approved/);});
 test('rework requires authorized source and cannot exceed its balance',()=>{let s=fresh();const nc=s.records.find(r=>r.form==='nc');nc.data.rows[0].disposition='Approved rework';s=submitApprove(s,nc.id);s=submitApprove(s,'DEMO-PLANNING');const d={header:{date:'2026-10-05'},rows:[{approved_nc_record_id:nc.id,source_batch:'DEMO-HSS-1005-01',nc_product_name:'Sausage',quantity_used_kg:'3',destination_product:'Sausage',destination_batch:'DEMO-HSS-1005-02'}],sign:{}};let id;[s,id]=save(s,'nc_balance',d,'DEMO-HSS-1005-02');assert.throws(()=>submitApprove(s,id),/exceeds/);d.rows[0].quantity_used_kg='1';[s,id]=save(s,'nc_balance',d,'DEMO-HSS-1005-02');s=submitApprove(s,id);assert(s.batches[1].parents.includes('DEMO-HSS-1005-01'));assert.equal(batchBlocked(s,'DEMO-HSS-1005-02'),false);assert.equal(s.records.find(r=>r.id===id).data.rows[0].balance_kg,'1');});
 test('finalized record editing is blocked and history is preserved',()=>{const s=fresh();const r=s.records.find(x=>x.form==='steam');assert.throws(()=>act(s,{type:'save',id:r.id,form:r.form,data:r.data,batch:r.batch}),/Only drafts/);const next=act(s,{type:'revise',id:r.id,note:'Correct an observation'});assert.equal(next.records[0].status,'Draft');assert.equal(next.records.find(x=>x.id===r.id).status,'Approved');assert(next.records[0].history[0].note.includes(r.id));});
@@ -82,4 +82,26 @@ test('document control changes are admin-only, audited and snapshotted on new re
  s=act(s,{type:'save',id,form:'receiving',data:s.records.find(r=>r.id===id).data});assert.equal(s.records.find(r=>r.id===id).documentControl.revision,4);
  assert.ok(s.audit.some(a=>a.action==='Document control updated'&&a.note.includes('REV 4')&&a.note.includes('REV 5')));
  for(const control of [{...update.control,revision:-1},{...update.control,effectiveDate:'2027-02-30'},{...update.control,code:''}])assert.throws(()=>act(s,{...update,control}));
+});
+
+test('transfer balance explains a fully received transfer and counts approved receipts only',async()=>{
+ const {packingTransferBalance,receiptTransferProblem}=await import(`${out}/engine.mjs`);
+ const s=fresh(),balance=packingTransferBalance(s,'DEMO-PACKING_TRANSFER');assert.equal(balance.produced,63);assert.equal(balance.received,63);assert.equal(balance.remaining,0);
+ const receipt=structuredClone(s.records.find(r=>r.form==='fg_receipt'));receipt.id='NEW';receipt.status='Draft';receipt.data.rows[0].quantity_packs='68';
+ s.records.push(receipt);assert.equal(packingTransferBalance(s,'DEMO-PACKING_TRANSFER').received,63);
+ const error=receiptTransferProblem(s,receipt);assert.match(error,/approved 63 packs/);assert.match(error,/already received 63/);assert.match(error,/remaining 0/);assert.match(error,/this receipt 68/);
+ assert.throws(()=>act(s,{type:'submit',id:'NEW'}),/remaining 0/);
+});
+test('partial receipts consume transfer balance and block later over-receipts',async()=>{
+ const {packingTransferBalance}=await import(`${out}/engine.mjs`);
+ let s=fresh();s.records.find(r=>r.id==='DEMO-PACKING_TRANSFER').data.rows[0].actual_produced_packs='100';
+ const data=structuredClone(s.records.find(r=>r.form==='fg_receipt').data);data.rows[0].lot_number='PARTIAL-1';data.rows[0].quantity_packs='20';
+ let id;[s,id]=save(s,'fg_receipt',data,'DEMO-HSS-1005-01');s=submitApprove(s,id);assert.equal(packingTransferBalance(s,'DEMO-PACKING_TRANSFER').remaining,17);
+ data.rows[0].lot_number='PARTIAL-2';data.rows[0].quantity_packs='18';[s,id]=save(s,'fg_receipt',data,'DEMO-HSS-1005-01');assert.throws(()=>act(s,{type:'submit',id}),/remaining 17/);
+ data.rows[0].quantity_packs='17';s=act(s,{type:'save',id,form:'fg_receipt',batch:'DEMO-HSS-1005-01',data});s=submitApprove(s,id);assert.equal(packingTransferBalance(s,'DEMO-PACKING_TRANSFER').remaining,0);
+});
+test('approval rechecks transfer balance after another receipt is approved',()=>{
+ let s=fresh();s.records.find(r=>r.id==='DEMO-PACKING_TRANSFER').data.rows[0].actual_produced_packs='100';
+ const data=structuredClone(s.records.find(r=>r.form==='fg_receipt').data);data.rows[0].quantity_packs='30';data.rows[0].lot_number='CONCURRENT-1';let first,second;
+ [s,first]=save(s,'fg_receipt',data,'DEMO-HSS-1005-01');s=act(s,{type:'submit',id:first});data.rows[0].lot_number='CONCURRENT-2';[s,second]=save(s,'fg_receipt',data,'DEMO-HSS-1005-01');s=act(s,{type:'submit',id:second});s=act(s,{type:'approve',id:first,note:'Verified'});assert.throws(()=>act(s,{type:'approve',id:second,note:'Verified'}),/remaining 7/);
 });
