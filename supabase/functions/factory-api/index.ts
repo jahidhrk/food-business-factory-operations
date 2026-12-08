@@ -564,7 +564,7 @@ async function persist(state, version) {
     const res = await service(`/rest/v1/factory_workspace?id=eq.demo&version=eq.${version}`, { method: 'PATCH', headers: { ...jsonHeaders, Prefer: 'return=representation' }, body: JSON.stringify({ payload: { ...state, profile: null }, version: version + 1, updated_at: new Date().toISOString() }) });
     const rows = await res.json();
     if (rows.length !== 1)
-        throw new HttpError(409, 'Another department saved changes first. Refresh and try again.');
+        throw new HttpError(409, 'Another department saved first. Keep your form open and retry Save; do not reload.');
     return { payload: rows[0].payload, version: rows[0].version };
 }
 async function body(req) { const raw = await req.text(); if (raw.length > 300000)
@@ -610,12 +610,22 @@ export async function handle(req) {
             return reply(data(row, account.role));
         if (endpoint === 'operations' && req.method === 'POST') {
             const input = await body(req);
-            if (input.version !== row.version)
-                throw new HttpError(409, 'Workspace changed. Refresh and try again.');
             if (['profile', 'attachment'].includes(input.command?.type))
                 throw new HttpError(400, 'Use the dedicated login or attachment endpoint.');
-            const next = execute({ ...row.payload, profile: account.role }, input.command);
-            return reply(data(await persist(next, row.version), account.role));
+            const newDraft = input.command?.type === 'save' && !input.command.id;
+            for (let attempt = 0; attempt < 4; attempt++) {
+                const current = attempt ? await readWorkspace() : row;
+                if (!newDraft && input.version !== current.version)
+                    throw new HttpError(409, 'The shared data changed. Keep your entries and retry Save; do not reload.');
+                const next = execute({ ...current.payload, profile: account.role }, input.command);
+                try {
+                    return reply(data(await persist(next, current.version), account.role));
+                }
+                catch (error) {
+                    if (!(newDraft && error instanceof HttpError && error.status === 409 && attempt < 3))
+                        throw error;
+                }
+            }
         }
         if (endpoint === 'attachments' && req.method === 'POST') {
             if (Number(req.headers.get('Content-Length') || 0) > 9 * 1024 * 1024)

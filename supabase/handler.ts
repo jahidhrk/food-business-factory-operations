@@ -38,7 +38,7 @@ async function session(req:Request){
 function data(row:{payload:State;version:number},role:Role){return {state:{...row.payload,profile:role},version:row.version,user:{name:roles.find(r=>r.id===role)!.person,email:`${role}.demo`}};}
 async function persist(state:State,version:number){
  const res=await service(`/rest/v1/factory_workspace?id=eq.demo&version=eq.${version}`,{method:'PATCH',headers:{...jsonHeaders,Prefer:'return=representation'},body:JSON.stringify({payload:{...state,profile:null},version:version+1,updated_at:new Date().toISOString()})});
- const rows:any[]=await res.json();if(rows.length!==1)throw new HttpError(409,'Another department saved changes first. Refresh and try again.');return {payload:rows[0].payload as State,version:rows[0].version as number};
+ const rows:any[]=await res.json();if(rows.length!==1)throw new HttpError(409,'Another department saved first. Keep your form open and retry Save; do not reload.');return {payload:rows[0].payload as State,version:rows[0].version as number};
 }
 async function body(req:Request){const raw=await req.text();if(raw.length>300000)throw new HttpError(413,'Request too large.');try{return JSON.parse(raw);}catch{throw new HttpError(400,'Invalid request.');}}
 export async function handle(req:Request):Promise<Response>{
@@ -67,10 +67,16 @@ export async function handle(req:Request):Promise<Response>{
  if(endpoint==='operations'&&req.method==='GET')return reply(data(row,account.role));
  if(endpoint==='operations'&&req.method==='POST'){
   const input=await body(req);
-  if(input.version!==row.version)throw new HttpError(409,'Workspace changed. Refresh and try again.');
   if(['profile','attachment'].includes(input.command?.type))throw new HttpError(400,'Use the dedicated login or attachment endpoint.');
-  const next=execute({...row.payload,profile:account.role},input.command);
-  return reply(data(await persist(next,row.version),account.role));
+  const newDraft=input.command?.type==='save'&&!input.command.id;
+  for(let attempt=0;attempt<4;attempt++){
+   const current=attempt?await readWorkspace():row;
+   if(!newDraft&&input.version!==current.version)throw new HttpError(409,'The shared data changed. Keep your entries and retry Save; do not reload.');
+   const next=execute({...current.payload,profile:account.role},input.command);
+   try{return reply(data(await persist(next,current.version),account.role));}
+   catch(error){if(!(newDraft&&error instanceof HttpError&&error.status===409&&attempt<3))throw error;}
+  }
+
  }
  if(endpoint==='attachments'&&req.method==='POST'){
   if(Number(req.headers.get('Content-Length')||0)>9*1024*1024)throw new HttpError(413,'Upload a file up to 8 MB.');

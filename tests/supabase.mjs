@@ -44,3 +44,14 @@ test('parallel writes use optimistic CAS and keep exactly one update',async()=>{
 test('attachments are persisted and downloaded only through a valid session',async()=>{const a=await login('admin');const fd=new FormData();fd.append('record','DEMO-PLANNING');fd.append('file',new File(['%PDF-1.7 demo'],'note.pdf',{type:'application/pdf'}));const res=await handle(new Request('https://supabase.test/functions/v1/factory-api/attachments',{method:'POST',headers:{Origin:'https://jahidhrk.github.io','X-Demo-Session':a.token},body:fd}));assert.equal(res.status,200);const saved=await res.json();const id=saved.state.records.find(r=>r.id==='DEMO-PLANNING').attachments.at(-1).id;assert.equal((await handle(req(`attachments?id=${id}`,a.token))).status,200);assert.equal((await handle(req(`attachments?id=${id}`))).status,401);});
 test('logout revokes the session on the backend',async()=>{const a=await login('admin');assert.equal((await handle(req('logout',a.token,{}))).status,200);assert.equal((await handle(req('operations',a.token))).status,401);});
 test('expired sessions cannot access saved records',async()=>{const a=await login('qc');for(const value of sessions.values())if(value.department==='qc')value.expires_at='2020-01-01T00:00:00Z';assert.equal((await handle(req('operations',a.token))).status,401);});
+
+test('old browser can save a new draft despite an outdated workspace version',async()=>{
+ const {blankData,formById}=await import(`${out}/catalog.mjs`);
+ const account=await login('admin');const beforeCount=workspace.payload.records.length;
+ workspace.version+=1;const currentVersion=workspace.version;
+ const data=blankData(formById.chiller);data.sign.remarks='Keep my last-stage input';
+ const response=await handle(req('operations',account.token,{version:account.version,command:{type:'save',form:'chiller',data,batch:''}}));assert.equal(response.status,200);
+ const saved=await response.json();assert.equal(saved.version,currentVersion+1);assert.equal(saved.state.records.length,beforeCount+1);assert.equal(saved.state.records[0].data.sign.remarks,'Keep my last-stage input');
+ // Stale edits of existing records still need conflict handling; never silently overwrite.
+ const stale=await handle(req('operations',account.token,{version:account.version,command:{type:'save',id:saved.state.records[0].id,form:'chiller',data,batch:''}}));assert.equal(stale.status,409);
+});
