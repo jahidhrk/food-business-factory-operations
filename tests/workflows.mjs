@@ -32,15 +32,15 @@ test('finalized record editing is blocked and history is preserved',()=>{const s
 test('original state is unchanged when an approval fails mid-transaction',()=>{let s=fresh();const d=issueData('RM-DEMO-001',2);d.rows.push({inventory_lot_id:'MISSING',issue_quantity:'1',unit:'kg'});let id;[s,id]=save(s,'issue',d,'DEMO-HSS-1005-01');s=act(s,{type:'submit',id});const before=JSON.stringify(s);assert.throws(()=>act(s,{type:'approve',id,note:'test'}));assert.equal(JSON.stringify(s),before);});
 
 test('department allocation grants creation only to the assigned department and admin',()=>{
- const expected={production:['issue','planning','packing_transfer'],rd:['premix_check','sieving','premix_prep'],warehouse:['fg_receipt'],laboratory:['device_verification','water_lab']};
+ const expected={production_low:['issue','planning'],production_high:['packing_transfer'],rd:['premix_check','sieving','premix_prep'],warehouse:['fg_receipt'],engineering:['device_verification'],laboratory:['water_lab'],logistics:['dispatch']};
  for(const [role,ids] of Object.entries(expected))assert.deepEqual(forms.filter(f=>f.department===role).map(f=>f.id).sort(),ids.sort());
- for(const role of ['production','rd','warehouse','laboratory','qc','management'])for(const def of forms){
+ for(const role of ['production_low','production_high','rd','warehouse','engineering','laboratory','logistics','qc','management'])for(const def of forms){
   const s=fresh();s.profile=role;const action=()=>act(s,{type:'save',form:def.id,data:blankData(def)});
   if(role===def.department&&def.active!==false)assert.doesNotThrow(action);else assert.throws(action,/cannot create/);
  }
 });
 function deviceData(){return {header:{verification_date:'2026-12-06',device_id:'SCALE-TEST',device_name:'Test scale',device_type:'Balance / scale',location:'Lab',reference_device_id:'REF-TEST',reference_valid_until:'2027-12-06',approved_procedure_reference:'TEST-PROC',verified_by:'Test analyst',next_verification_due:'2027-01-06'},readings:[{test_point:'100',reference_reading:'100',device_reading:'100.1',unit:'g',permitted_absolute_error:'0.2',result:'Pass'}],decision:{overall_result:'Pass',action:'Fit for use'},sign:{}};}
-test('laboratory submits device verification and QC approves passing readings',()=>{let s=fresh();s.profile='laboratory';let id;[s,id]=save(s,'device_verification',deviceData());s=act(s,{type:'submit',id});assert.throws(()=>act(s,{type:'approve',id,note:'test'}),/cannot review/);s.profile='qc';s=act(s,{type:'approve',id,note:'Reference and tolerance verified'});assert.equal(s.records.find(r=>r.id===id).status,'Approved');});
+test('engineering operator submits device verification and Engineering head approves',()=>{let s=fresh();s.profile='engineering';s.actor={username:'eng.op1',name:'Operator 1',department:'engineering',accessLevel:'operator'};let id;[s,id]=save(s,'device_verification',deviceData());s=act(s,{type:'submit',id});assert.throws(()=>act(s,{type:'approve',id,note:'test'}),/cannot review/);s.actor={username:'kalam',name:'Mr. Kalam',department:'engineering',accessLevel:'head'};s=act(s,{type:'approve',id,note:'Reference and tolerance verified'});assert.equal(s.records.find(r=>r.id===id).status,'Approved');});
 test('device approval rejects out-of-tolerance readings and expired references',()=>{for(const failure of ['reading','reference']){const data=deviceData();if(failure==='reading')data.readings[0].device_reading='102';else data.header.reference_valid_until='2025-01-01';let [s,id]=save(fresh(),'device_verification',data);assert.throws(()=>submitApprove(s,id),failure==='reading'?/permitted absolute error/:/reference must be valid/);}});
 
 test('vegetable entries default to 12 observations and preserve added observations independently',async()=>{

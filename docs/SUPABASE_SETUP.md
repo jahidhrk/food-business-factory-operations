@@ -41,13 +41,13 @@ Do not change your account's existing portfolio Pages settings or add a custom d
 ## 4. Verify the working application
 
 1. Open the GitHub Pages app. There should be no ChatGPT sign-in.
-2. Sign in with **admin.demo / Demo123!**.
+2. Sign in with **admin** using the individually supplied password.
 3. In Master data, edit a sample description and save.
-4. Sign out; sign in as **qc.demo / Demo123!**. Confirm the saved description is still visible.
+4. Sign out; sign in as **helal.qc** using the individually supplied password. Confirm the saved description is still visible.
 5. Confirm **management.demo** can view records but cannot edit master data.
 6. Upload a small PDF to a draft as an authorized department; download it again.
 
-All seven IDs and the demo password appear on the login page. All users share the same demo factory. Use synthetic showcase information only: the demo password is intentionally published.
+All staff share operational data through separate named accounts. Their assigned department and head/operator level determine write access.
 
 ## If something does not work
 

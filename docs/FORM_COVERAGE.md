@@ -1,14 +1,15 @@
 # Source form coverage and digital data dictionary
 
-Source: CCF_000653.pdf, 19 pages. Page 1 is the process flow; 18 source forms cover pages 2–19. Production planning, material issue and device verification are digital extensions.
+Source: original 19-page CCF_000653.pdf. Source pages remain unchanged. The current responsible department and its head control entry/review access; operators cannot approve.
 
 ## Material Receiving Report
 
 - Source: page 2
 - Reference: REC/QC-004
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 2 years (source)
 
 Record deliveries and lot-level inspection before material release.
@@ -92,13 +93,12 @@ Record deliveries and lot-level inspection before material release.
 
 ## Fresh Vegetable Cleaning Record
 
-Use **+ Add dipping observation** within each vegetable-cleaning entry to add more observations. Additional values persist on save and appear in record views, printouts and exports.
-
 - Source: page 3
 - Reference: REC/QC-037
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 6 months (source)
 
 Record washing, solution preparation and cleaning checks.
@@ -151,9 +151,10 @@ Record washing, solution preparation and cleaning checks.
 
 - Source: page 4
 - Reference: REC/PX-008
-- Department: rd
-- Record entry: rd
-- Review: qc
+- Department: R&D
+- Record entry: R&D head and operators; Admin
+- Review: R&D head; Admin
+- Active: Yes
 - Retention note: 6 months (source)
 
 Capture material weight, sieve checks and foreign-material findings.
@@ -196,9 +197,10 @@ Capture material weight, sieve checks and foreign-material findings.
 
 - Source: page 5
 - Reference: REC/PX-009
-- Department: rd
-- Record entry: rd
-- Review: qc
+- Department: R&D
+- Record entry: R&D head and operators; Admin
+- Review: R&D head; Admin
+- Active: Yes
 - Retention note: 6 months (source)
 
 Verify premix pack weights, labels and seals.
@@ -240,9 +242,10 @@ Verify premix pack weights, labels and seals.
 
 - Source: page 6
 - Reference: REC/PX-002
-- Department: rd
-- Record entry: rd
-- Review: qc
+- Department: R&D
+- Record entry: R&D head and operators; Admin
+- Review: R&D head; Admin
+- Active: Yes
 - Retention note: 6 months (source)
 
 Versioned recipe ingredients and preparation checks for each premix batch.
@@ -293,9 +296,10 @@ Versioned recipe ingredients and preparation checks for each premix batch.
 
 - Source: page 7
 - Reference: REC/LAB-005
-- Department: laboratory
-- Record entry: laboratory
-- Review: qc
+- Department: Laboratory
+- Record entry: Laboratory head and operators; Admin
+- Review: Laboratory head; Admin
+- Active: Yes
 - Retention note: 1 year (source)
 
 Microbial and chemical results for water, staff or equipment samples.
@@ -365,9 +369,10 @@ Microbial and chemical results for water, staff or equipment samples.
 
 - Source: page 8
 - Reference: REC/QC-035
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 1 year (source)
 
 Track input meat, grinding settings and measured temperatures.
@@ -407,9 +412,10 @@ Track input meat, grinding settings and measured temperatures.
 
 - Source: page 9
 - Reference: REC/QC-014
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 3 months (source)
 
 Track authorized rework quantities and the destination batch.
@@ -451,9 +457,10 @@ Track authorized rework quantities and the destination batch.
 
 - Source: page 10
 - Reference: REC/QC-051
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 1 year (source)
 
 Capture formulation inputs, silent-cutter settings and linking checks.
@@ -511,9 +518,10 @@ Capture formulation inputs, silent-cutter settings and linking checks.
 
 - Source: page 11
 - Reference: REC/QC-021
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 1 year (source)
 
 Hold affected batches and record an authorized disposition.
@@ -560,9 +568,10 @@ Hold affected batches and record an authorized disposition.
 
 - Source: page 12
 - Reference: REC/LAB-012
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: No (temporarily inactive)
 - Retention note: 1 year (source)
 
 Record finished-product microbiological and pH results.
@@ -611,9 +620,10 @@ Record finished-product microbiological and pH results.
 
 - Source: page 13
 - Reference: REC/QC-015
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 6 months (source)
 
 CCP 1B cycle readings, corrective actions and QC verification.
@@ -677,9 +687,10 @@ CCP 1B cycle readings, corrective actions and QC verification.
 
 - Source: page 14
 - Reference: REC/QC-062
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 1 year (source)
 
 Track product through drying, cooling, packing and blast freezing.
@@ -734,9 +745,10 @@ Track product through drying, cooling, packing and blast freezing.
 
 - Source: page 15
 - Reference: REC/QC-046
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 2 years (source)
 
 CCP 2P detector checks, holds and corrective-action rechecks.
@@ -794,9 +806,10 @@ CCP 2P detector checks, holds and corrective-action rechecks.
 
 - Source: page 16
 - Reference: REC/QC-031
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Quality Control
+- Record entry: Quality Control head and operators; Admin
+- Review: Quality Control head; Admin
+- Active: Yes
 - Retention note: 6 months (source)
 
 Log room and product temperatures with corrective-action follow-up.
@@ -835,9 +848,10 @@ Log room and product temperatures with corrective-action follow-up.
 
 - Source: page 17
 - Reference: REC/PD-010
-- Department: production
-- Record entry: production
-- Review: qc
+- Department: Production (High-care)
+- Record entry: Production (High-care) head and operators; Admin
+- Review: Production (High-care) head; Admin
+- Active: Yes
 - Retention note: 1 year (source)
 
 Reconcile packaging counts and authorize a warehouse transfer.
@@ -880,9 +894,10 @@ Reconcile packaging counts and authorize a warehouse transfer.
 
 - Source: page 18
 - Reference: REC/WH-006
-- Department: warehouse
-- Record entry: warehouse
-- Review: qc
+- Department: Warehouse
+- Record entry: Warehouse head and operators; Admin
+- Review: Warehouse head; Admin
+- Active: Yes
 - Retention note: 2 years (source)
 
 Receive a released production batch into finished-goods inventory.
@@ -925,9 +940,10 @@ Receive a released production batch into finished-goods inventory.
 
 - Source: page 19
 - Reference: REC/QC-003
-- Department: qc
-- Record entry: qc
-- Review: qc
+- Department: Logistics
+- Record entry: Logistics head and operators; Admin
+- Review: Logistics head; Admin
+- Active: Yes
 - Retention note: 2 years (source)
 
 Allocate released finished-goods lots to customer deliveries.
@@ -979,9 +995,10 @@ Allocate released finished-goods lots to customer deliveries.
 
 - Source: Added digital form
 - Reference: DIG/PLAN-001
-- Department: production
-- Record entry: production
-- Review: qc
+- Department: Production (Low-care)
+- Record entry: Production (Low-care) head and operators; Admin
+- Review: Production (Low-care) head; Admin
+- Active: Yes
 - Retention note: Configure with the factory
 
 Digital extension: schedule an order and create its unique production batch.
@@ -1022,9 +1039,10 @@ Digital extension: schedule an order and create its unique production batch.
 
 - Source: Added digital form
 - Reference: DIG/WH-001
-- Department: production
-- Record entry: production
-- Review: qc
+- Department: Production (Low-care)
+- Record entry: Production (Low-care) head and operators; Admin
+- Review: Production (Low-care) head; Admin
+- Active: Yes
 - Retention note: Configure with the factory
 
 Digital extension: deduct released raw materials and link them to production.
@@ -1058,9 +1076,10 @@ Digital extension: deduct released raw materials and link them to production.
 
 - Source: Added digital form
 - Reference: DIG/LAB-001
-- Department: laboratory
-- Record entry: laboratory
-- Review: qc
+- Department: Engineering
+- Record entry: Engineering head and operators; Admin
+- Review: Engineering head; Admin
+- Active: Yes
 - Retention note: To be confirmed by factory
 
 Verify measuring devices against a reference and record tolerance, results and corrective action.
@@ -1109,6 +1128,4 @@ Verify measuring devices against a reference and record tolerance, results and c
 | Reviewed by | text | No |  |
 | Approved by | text | No |  |
 
-## Document revision control
-
-Every form has a stable internal ID and a configurable document code, revision and revision date. Admin configures current versions from Master data. New records snapshot the version, while existing records retain their saved metadata. Legacy version details are not inferred. Product laboratory is temporarily inactive and excluded from mandatory batch checks.
+Vegetable-cleaning entries start with 12 dipping observations and support additional per-entry observations. Admin maintains document code/revision/date; new records snapshot those values. Product laboratory is temporarily inactive.

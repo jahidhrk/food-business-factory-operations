@@ -1,12 +1,15 @@
-export type Role = 'rd'|'admin'|'receiving'|'warehouse'|'planning'|'production'|'qc'|'laboratory'|'dispatch'|'management';
+export type Role = 'production_low'|'production_high'|'engineering'|'logistics'|'rd'|'admin'|'receiving'|'warehouse'|'planning'|'production'|'qc'|'laboratory'|'dispatch'|'management';
 export const roles: {id:Role;name:string;person:string;description:string}[] = [
-{id:'admin',name:'Administrator',person:'Demo Administrator',description:'All departments, master data and workflow controls'},
-{id:'production',name:'Production',person:'Production Officer',description:'Material issue, production planning, packing and transfer'},
-{id:'rd',name:'R&D',person:'R&D Officer',description:'Premix checking, sieving and premix preparation'},
-{id:'warehouse',name:'Warehouse',person:'Warehouse Officer',description:'Packing and warehouse receiving'},
-{id:'laboratory',name:'Laboratory',person:'Laboratory Analyst',description:'Measuring device verification'},
-{id:'qc',name:'Quality Control',person:'QC Manager',description:'All remaining forms, inspection, testing, release and corrective actions'},
-{id:'management',name:'Management',person:'Factory Manager',description:'Read-only oversight, traceability and reports'}
+{id:'admin',name:'Administrator',person:'Administrator',description:'Full system access'},
+{id:'warehouse',name:'Warehouse',person:'Mr. Rashel Ahmed',description:'Packing and warehouse receiving'},
+{id:'production_low',name:'Production (Low-care)',person:'Mr. Amin',description:'Material issue and production planning'},
+{id:'production_high',name:'Production (High-care)',person:'Ms. Shikha',description:'Product packing and transfer'},
+{id:'qc',name:'Quality Control',person:'Mr. Helal',description:'Inspection, process checks, nonconformance and quality disposition'},
+{id:'rd',name:'R&D',person:'Mr. Ismail',description:'Premix checking, sieving and preparation'},
+{id:'engineering',name:'Engineering',person:'Mr. Kalam',description:'Measuring device verification'},
+{id:'laboratory',name:'Laboratory',person:'Ms. Sumaia',description:'Water and swab testing'},
+{id:'logistics',name:'Logistics',person:'Mr. Wali',description:'Dispatch, vehicles and customer deliveries'},
+{id:'management',name:'Management',person:'Factory Manager',description:'Read-only oversight'}
 ];
 export type Field = {key:string;label:string;type:string;options?:string[];required?:boolean;hint?:string};
 export type Section = {id:string;title:string;fields:Field[];repeat?:boolean;initial?:Record<string,string>[]};
@@ -49,11 +52,11 @@ forms.push({id:'device_verification',name:'Measuring Device Verification',short:
 sec('header','Device and reference details',[d('Verification date',true),txt('Device ID',true),txt('Device name',true),s('Device type',['Balance / scale','Thermometer','pH meter','Pressure gauge','Other'],true),txt('Location',true),txt('Reference device ID',true),txt('Reference certificate number'),d('Reference valid until',true),txt('Approved procedure reference',true),txt('Verified by',true),d('Next verification due',true)]),
 sec('readings','Verification readings',[txt('Test point',true),n('Reference reading',true),n('Device reading',true),txt('Unit',true),n('Permitted absolute error',true),s('Result',pass,true)],true),
 sec('decision','Result and corrective action',[s('Overall result',pass,true),s('Action',['Fit for use','Adjust and reverify','Remove from service'],true),memo('Corrective action')]),sign]});
-export const departmentAllocation:Record<string,Role>={issue:'production',planning:'production',packing_transfer:'production',premix_check:'rd',sieving:'rd',premix_prep:'rd',fg_receipt:'warehouse',device_verification:'laboratory',water_lab:'laboratory'};
+export const departmentAllocation:Record<string,Role>={issue:'production_low',planning:'production_low',packing_transfer:'production_high',premix_check:'rd',sieving:'rd',premix_prep:'rd',fg_receipt:'warehouse',device_verification:'engineering',water_lab:'laboratory',dispatch:'logistics'};
 for(const form of forms){
  form.department=departmentAllocation[form.id]||'qc';
  form.creators=[form.department];
- form.reviewers=['qc'];
+ form.reviewers=[form.department];
 }
 Object.assign(forms.find(f=>f.id==='issue')!,{name:'Material Issue by Production',short:'Material issue by production'});
 Object.assign(forms.find(f=>f.id==='planning')!,{name:'Production Planning',short:'Production planning'});

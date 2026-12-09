@@ -6,7 +6,7 @@ export async function factoryApi(path:string,init:RequestInit={}):Promise<Respon
  const command=typeof init.body==='string'?JSON.parse(init.body)?.command:null;
  const login=command?.type==='profile'&&command.role!==null;
  const logout=command?.type==='profile'&&command.role===null;
- const token=localStorage.getItem(sessionKey);
+ const token=sessionStorage.getItem(sessionKey);
  if(!token&&!login)return path==='/api/operations'?Response.json(empty()):Response.json({error:'Sign in to download attachments.'},{status:401});
  const headers=new Headers(init.headers);headers.set('apikey',publishableKey);
  if(token)headers.set('X-Demo-Session',token);
@@ -14,8 +14,8 @@ export async function factoryApi(path:string,init:RequestInit={}):Promise<Respon
  if(login)endpoint='login';
  if(logout)endpoint='logout';
  const response=await fetch(`${supabaseUrl}/functions/v1/factory-api/${endpoint}`,{...init,headers});
- if(logout&&response.ok){localStorage.removeItem(sessionKey);return Response.json(empty());}
- if(response.status===401&&!login){localStorage.removeItem(sessionKey);if(path==='/api/operations'&&(!init.method||init.method==='GET'))return Response.json(empty());}
- if(login&&response.ok){const payload:any=await response.json();localStorage.setItem(sessionKey,payload.token);delete payload.token;return Response.json(payload);}
+ if(logout&&response.ok){sessionStorage.removeItem(sessionKey);return Response.json(empty());}
+ if(response.status===401&&!login){sessionStorage.removeItem(sessionKey);if(path==='/api/operations'&&(!init.method||init.method==='GET'))return Response.json(empty());}
+ if(login&&response.ok){const payload:any=await response.json();sessionStorage.setItem(sessionKey,payload.token);delete payload.token;return Response.json(payload);}
  return response;
 }
