@@ -24,3 +24,10 @@ export function traceTasks(state:State,batchIds:string[]):TraceTask[]{
  }
  batchIds.forEach(visit);return tasks;
 }
+
+// Preview the same hold and required-check gates used by warehouse approval.
+export function receiptApprovalTasks(state:State,receipt:Pick<RecordItem,'form'|'batch'>):TraceTask[]{
+ if(receipt.form!=='fg_receipt'||!receipt.batch)return [];
+ const blocked=batchBlocked(state,receipt.batch);
+ return traceTasks(state,[receipt.batch]).filter(task=>task.kind!=='Hold'||blocked);
+}
