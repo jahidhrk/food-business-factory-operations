@@ -1,4 +1,5 @@
 import {execute,seed,uid,type State,type Actor} from '../lib/engine';
+import {manageUsers,headDirectory,UserManagementError} from './user-management';
 import {verifyPassword} from './passwords';
 import {roles,type Role} from '../lib/catalog';
 declare const Deno:{env:{get(name:string):string|undefined};serve(handler:(req:Request)=>Promise<Response>):unknown};
@@ -15,6 +16,7 @@ function settings(){
 async function service(path:string,init:RequestInit={}):Promise<Response>{
  const {url,key}=settings();const headers=new Headers(init.headers);headers.set('apikey',key);headers.set('Authorization',`Bearer ${key}`);
  const res=await fetch(url+path,{...init,headers});
+ if(!res.ok&&path.startsWith('/rest/v1/factory_accounts')&&res.status===409)throw new HttpError(409,'This user ID already exists or its settings changed.');
  if(!res.ok){console.error('Supabase operation failed',res.status,path.split('?')[0]);throw new HttpError(503,'Database or storage is not ready. Complete the Supabase setup instructions.');}
  return res;
 }
@@ -27,7 +29,7 @@ async function readWorkspace(){
  const again:any[]=await(await service('/rest/v1/factory_workspace?id=eq.demo&select=payload,version')).json();
  if(!again[0])throw new HttpError(503,'Unable to initialize the workspace.');return again[0] as {payload:State;version:number};
 }
-type StaffAccount={username:string;display_name:string;department:Role;access_level:'admin'|'head'|'operator';active:boolean;password_hash:string;password_salt:string;password_iterations:number};
+type StaffAccount={username:string;display_name:string;department:Role;access_level:'admin'|'head'|'operator'|'viewer';active:boolean;password_hash:string;password_salt:string;password_iterations:number};
 async function findAccount(username:string){
  if(!/^[a-z0-9][a-z0-9._-]{1,59}$/.test(username))return null;
  const rows:StaffAccount[]=await(await service(`/rest/v1/factory_accounts?username=eq.${encodeURIComponent(username)}&select=username,display_name,department,access_level,active,password_hash,password_salt,password_iterations`)).json();
@@ -71,6 +73,8 @@ export async function handle(req:Request):Promise<Response>{
  }
  const account=await session(req);
  if(endpoint==='logout'&&req.method==='POST'){await service(`/rest/v1/factory_sessions?token_hash=eq.${account.tokenHash}`,{method:'DELETE'});return reply({signedOut:true});}
+ if(endpoint==='users')return reply(await manageUsers(req,account.actor,service,body));
+ if(endpoint==='directory'&&req.method==='GET')return reply(await headDirectory(service));
  const row=await readWorkspace();
  if(endpoint==='operations'&&req.method==='GET')return reply(data(row,account.actor));
  if(endpoint==='operations'&&req.method==='POST'){
@@ -102,6 +106,6 @@ export async function handle(req:Request):Promise<Response>{
   return new Response(res.body,{headers:{...cors,'Content-Type':res.headers.get('Content-Type')||'application/octet-stream','Content-Disposition':'attachment','X-Content-Type-Options':'nosniff'}});
  }
  return reply({error:'Endpoint not found.'},404);
- }catch(e){if(e instanceof HttpError)return reply({error:e.message},e.status);return reply({error:e instanceof Error?e.message:'Request failed.'},400);}
+ }catch(e){if(e instanceof HttpError||e instanceof UserManagementError)return reply({error:e.message},e.status);return reply({error:e instanceof Error?e.message:'Request failed.'},400);}
 }
 Deno.serve(handle);

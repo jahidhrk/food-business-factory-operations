@@ -1,5 +1,5 @@
 import {sectionFields,blankData, forms, formById, requiredBatchChecks, roles, type FormDef, type Role} from './catalog';
-export type Actor={username:string;name:string;department:Role;accessLevel:'admin'|'head'|'operator'};
+export type Actor={username:string;name:string;department:Role;accessLevel:'admin'|'head'|'operator'|'viewer'};
 export type DocumentControl={code:string;revision:number|null;effectiveDate:string};
 export type Status='Draft'|'Submitted'|'Approved'|'Returned'|'Rejected';
 export type RecordItem={documentControl?:DocumentControl;id:string;form:string;batch:string;status:Status;data:Record<string,any>;createdAt:string;updatedAt:string;createdBy:string;revision:number;supersedes?:string;history:{at:string;by:string;action:string;note:string}[];attachments:{id:string;name:string;type:string;size:number}[]};

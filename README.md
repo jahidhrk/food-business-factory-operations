@@ -64,3 +64,9 @@ This remains a workflow showcase. Approved factory specifications and operationa
 - `pnpm build:pages` — build the frontend; copy `pages-dist` to `docs` without removing Markdown documentation
 
 Supabase setup files are `supabase/setup.sql` followed by `supabase/staff-accounts.sql`. Staff passwords must be provisioned separately; never commit plaintext credentials. Read `docs/ARCHITECTURE.md` for the deployed account model. The older Sites route files remain legacy source and are not served by GitHub Pages.
+
+## Admin-only User Management
+
+Admin → User Management loads the current accounts directly from the private account service. Admin can create accounts, update names/departments/access, disable/enable, reset passwords, and delete users. Access options are Admin, Department Head, Operator and View only. User IDs remain immutable. Passwords can be generated or entered and are shown only to Admin immediately after creation/reset; existing passwords/hashes are never returned by the user-list API.
+
+Account access updates, resets and deletion revoke old sessions. Deletion preserves operational records and historical names. The built-in `admin` and the current Admin cannot be deleted or stripped of active Admin access through this interface. Per-account version checks prevent silent overwrites between Admins. The page/menu is Admin-only and the server independently returns 403 to non-Admin requests. Active head names are loaded dynamically, so approval labels follow account changes. Run `supabase/user-management.sql` after the initial staff schema to enable per-account revisions and the View only role.

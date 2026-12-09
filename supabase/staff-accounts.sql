@@ -4,7 +4,7 @@ create table if not exists public.factory_accounts (
  username text primary key check(username ~ '^[a-z0-9][a-z0-9._-]{1,59}$'),
  display_name text not null,
  department text not null check(department in ('admin','warehouse','production_low','production_high','qc','rd','engineering','laboratory','logistics')),
- access_level text not null check(access_level in ('admin','head','operator')),
+ access_level text not null check(access_level in ('admin','head','operator','viewer')),
  active boolean not null default true,
  password_hash text not null check(length(password_hash)=64),
  password_salt text not null check(length(password_salt)=32),

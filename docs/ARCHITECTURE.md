@@ -25,3 +25,9 @@ See README for the current eight-department ownership matrix and 25-account dire
 ## Document versions and drafts
 
 Document control is maintained by Admin. New records snapshot code/revision/date while saved legacy records retain known values or an explicit missing-revision marker. Each username has a separate unsaved-form backup in its current browser tab; reload restores it after sign-in. Browser backups are temporary, while Save draft persists shared server data.
+
+## User administration
+
+The `/users` function endpoint checks both trusted Admin department and Admin access level before listing or mutating accounts. GET and mutation results use a strict public-field projection; passwords, salts and password hashes are excluded. POST actions support create, update, reset_password and delete. Account revisions provide optimistic concurrency, and account changes revoke that username's sessions. The protected built-in Admin prevents loss of the final administrative account. Factory records are not deleted with account rows.
+
+`/directory` requires a staff session and returns only active head names grouped by department, so operational approval labels are not based on a stale source-controlled roster. View only staff can read shared operations but fail all workflow mutation permission checks. No service key or credential hash is shipped to the browser.

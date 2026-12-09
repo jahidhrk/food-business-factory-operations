@@ -7,7 +7,7 @@ export async function factoryApi(path:string,init:RequestInit={}):Promise<Respon
  const login=command?.type==='profile'&&command.role!==null;
  const logout=command?.type==='profile'&&command.role===null;
  const token=sessionStorage.getItem(sessionKey);
- if(!token&&!login)return path==='/api/operations'?Response.json(empty()):Response.json({error:'Sign in to download attachments.'},{status:401});
+ if(!token&&!login)return path==='/api/operations'?Response.json(empty()):Response.json({error:'Sign in to continue.'},{status:401});
  const headers=new Headers(init.headers);headers.set('apikey',publishableKey);
  if(token)headers.set('X-Demo-Session',token);
  let endpoint=path.replace('/api/','');
