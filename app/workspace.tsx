@@ -4,7 +4,7 @@ import {LayoutDashboard,PackageCheck,Warehouse,CalendarDays,Factory,ShieldCheck,
 import {sectionFields,maxDippingObservations,forms as allForms,formById,roles,blankData,processSteps,type FormDef,type Role,type Field} from '../lib/catalog';
 import {packingTransferBalance,receiptTransferProblem,currentDocumentControl,recordDocumentControl,documentControlLabel,activeRequiredChecks,canCreate as allowedCreate,canReview as allowedReview,missingChecks,batchBlocked,type State,type RecordItem,type Lot,type Command} from '../lib/engine';
 import {staffDirectory} from '../lib/staff-directory';
-import {writeFormBackup,readFormBackup,clearFormBackup,type FormDraft,type FormBackup} from '../lib/form-backup';
+import {writeFormBackup,readFormBackup,restoreAccountBackup,clearFormBackup,type FormDraft,type FormBackup} from '../lib/form-backup';
 import {saveWithSync,fingerprint,WorkspaceSyncError} from '../lib/workspace-sync';
 import {traceTasks,departmentName,recordResponsibility} from '../lib/trace';
 const forms=allForms.filter(form=>form.active!==false);
@@ -55,7 +55,7 @@ const role=state?.profile??null;const currentRole=roles.find(x=>x.id===role);con
 useEffect(()=>{
  const accountKey=state?.actor?.username||role;if(!role||!accountKey||restoredRole.current===accountKey)return;
  restoredRole.current=accountKey;
- try{const backup=readFormBackup(sessionStorage,accountKey);if(backup&&formById[backup.editor.form]&&formById[backup.editor.form].active!==false&&canCreate(role,formById[backup.editor.form])){setSavedFormBackup(backup);updateEditor(backup.editor);setEditorSection(formById[backup.editor.form].sections.some(section=>section.id===backup.section)?backup.section:formById[backup.editor.form].sections[0].id);setToast('Your unsaved form has been restored from this browser tab.');}else{setSavedFormBackup(null);updateEditor(null);}}catch{setBackupError('Unable to restore the browser backup.');}
+ try{const legacyKeys=[role,...(['production_low','production_high'].includes(role)?['production']:role==='engineering'?['laboratory']:role==='logistics'?['qc']:role==='laboratory'?['qc']:[])];const backup=restoreAccountBackup(sessionStorage,accountKey,legacyKeys,draft=>!!formById[draft.form]&&canCreate(role,formById[draft.form]));if(backup&&formById[backup.editor.form]&&formById[backup.editor.form].active!==false&&canCreate(role,formById[backup.editor.form])){setSavedFormBackup(backup);updateEditor(backup.editor);setEditorSection(formById[backup.editor.form].sections.some(section=>section.id===backup.section)?backup.section:formById[backup.editor.form].sections[0].id);setToast('Your unsaved form has been restored from this browser tab.');}else{setSavedFormBackup(null);updateEditor(null);}}catch{setBackupError('Unable to restore the browser backup.');}
 },[role,state?.actor?.username]);
 useEffect(()=>{if(editor&&role)backupForm(editor,editorSection);},[editorSection]);
 const filteredRecords=useMemo(()=>records.filter(r=>(department==='all'||formById[r.form].department===department||r.form===department)&&(filter==='All'||r.status===filter)&&`${r.id} ${r.batch} ${formById[r.form].name} ${JSON.stringify(r.data)}`.toLowerCase().includes(search.toLowerCase()))||[],[state,search,department,filter]);
