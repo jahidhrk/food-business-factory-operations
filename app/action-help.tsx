@@ -1,0 +1,11 @@
+'use client';
+import {useId,useState} from 'react';
+import {Info,X,ArrowUpRight} from 'lucide-react';
+import {departmentName} from '../lib/trace';
+import type {ActionBlocker} from '../lib/action-help';
+import type {Role} from '../lib/catalog';
+export default function ActionHelp({items,headLabel,onOpen,onEdit,onRefresh}:{items:ActionBlocker[];headLabel:(role:Role)=>string;onOpen:(id:string)=>void;onEdit?:(section:string)=>void;onRefresh?:()=>void}){
+ const [pinned,setPinned]=useState(false),[hover,setHover]=useState(false);const id=useId();const open=pinned||hover;
+ if(!items.length)return null;
+ return <div className="action-help" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onKeyDown={event=>{if(event.key==='Escape'){setPinned(false);setHover(false);}}}><button type="button" className="button light small-btn action-help-trigger" aria-expanded={open} aria-controls={id} onClick={()=>{setPinned(!pinned);setHover(false);}}><Info size={16}/>কেন আটকে আছে? <span className="count">{items.length}</span></button>{open&&<section id={id} className="action-help-panel" aria-label="Why this action is blocked"><div className="action-help-heading"><strong>কোথায় আটকে আছে / What needs action</strong><button type="button" className="icon-btn" aria-label="Close help" onClick={()=>{setPinned(false);setHover(false);}}><X size={16}/></button></div><p className="small muted">কার দায়িত্ব, কোথায় যাবেন এবং কী করতে হবে নিচে দেখুন।</p><ol>{items.map(item=><li key={item.key}><strong>{item.reason}</strong><p><b>দায়িত্ব:</b> {departmentName(item.department)} · {headLabel(item.department)}</p><p><b>কোথায়:</b> {item.where}</p><p><b>পরের কাজ:</b> {item.next}</p>{item.section&&onEdit?<button type="button" className="text-link" onClick={()=>onEdit(item.section!)}>এই অংশ পূরণ করুন <ArrowUpRight size={14}/></button>:item.record&&<button type="button" className="text-link" onClick={()=>onOpen(item.record!)}>সংশ্লিষ্ট record খুলুন · {item.record}<ArrowUpRight size={14}/></button>}</li>)}</ol><p>{onRefresh&&<button type="button" className="button light small-btn" onClick={onRefresh}>Refresh status</button>}</p><p className="small muted">This preview does not change your data. The server checks again when you submit or approve.</p></section>}</div>;
+}
