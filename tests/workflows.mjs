@@ -105,3 +105,13 @@ test('approval rechecks transfer balance after another receipt is approved',()=>
  const data=structuredClone(s.records.find(r=>r.form==='fg_receipt').data);data.rows[0].quantity_packs='30';data.rows[0].lot_number='CONCURRENT-1';let first,second;
  [s,first]=save(s,'fg_receipt',data,'DEMO-HSS-1005-01');s=act(s,{type:'submit',id:first});data.rows[0].lot_number='CONCURRENT-2';[s,second]=save(s,'fg_receipt',data,'DEMO-HSS-1005-01');s=act(s,{type:'submit',id:second});s=act(s,{type:'approve',id:first,note:'Verified'});assert.throws(()=>act(s,{type:'approve',id:second,note:'Verified'}),/remaining 7/);
 });
+test('empty workspace saves cleaning draft before planning creates a selectable batch',()=>{
+ let s=fresh();const planning=structuredClone(s.records.find(r=>r.form==='planning').data);
+ s.records=[];s.batches=[];s.lots=[];s.movements=[];s.audit=[];
+ const def=formById.vegetable,data=blankData(def);
+ for(const section of def.sections){const row={};for(const f of section.fields)if(f.required)row[f.key]=f.type==='select'?f.options[0]:f.type==='number'?'1':f.type==='date'?'2026-12-10':f.type==='time'?'09:00':'Test entry';data[section.id]=section.repeat?[row]:row;}
+ let id;[s,id]=save(s,'vegetable',data);assert.equal(s.records[0].batch,'');assert.equal(s.records[0].status,'Draft');
+ assert.throws(()=>act(s,{type:'submit',id}),/Select a production batch/);
+ let planId;[s,planId]=save(s,'planning',planning);assert.equal(s.batches.length,0);s=submitApprove(s,planId);assert.equal(s.batches.length,1);
+ s=act(s,{type:'save',id,form:'vegetable',data,batch:s.batches[0].id});s=act(s,{type:'submit',id});assert.equal(s.records.find(r=>r.id===id).status,'Submitted');
+});
